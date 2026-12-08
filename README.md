@@ -10,6 +10,8 @@ Static site (HTML / CSS / vanilla JS) — no build step.
 index.html   # content
 style.css    # design tokens (dark + light themes) and layout
 script.js    # theme toggle, nav, reveal animations, contact form (mailto)
+avatar.js    # animated portrait (canvas): idle / listening / thinking / talking
+assets/      # omar.webp (transparent cut-out)
 ```
 
 ## Run locally
@@ -24,6 +26,6 @@ Then open http://localhost:8000.
 
 - v0.1 content synced with the CV
 - v0.2 visual redesign (this version)
-- v0.3 animated hero avatar
+- v0.3 animated hero avatar (done: `avatar.js`, API `setState` / `setLevel`)
 - v0.4 experience PDF generated from GitHub
 - v0.5 RAG backend, v0.6 chat UI, v1.0 talking avatar

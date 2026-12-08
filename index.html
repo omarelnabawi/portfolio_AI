@@ -65,12 +65,16 @@
         </div>
       </div>
 
-      <!-- v0.3: this slot is replaced by the animated avatar -->
-      <div class="hero-visual" id="hero-visual" aria-hidden="true">
-        <div class="orbit orbit-1"><span class="chip">RAG</span><span class="chip">LangGraph</span></div>
-        <div class="orbit orbit-2"><span class="chip">PyTorch</span><span class="chip">FAISS</span><span class="chip">MCP</span></div>
-        <div class="core">
-          <i class="fas fa-brain"></i>
+      <div class="hero-visual">
+        <div class="orbit orbit-1" aria-hidden="true"><span class="chip">RAG</span><span class="chip">LangGraph</span></div>
+        <div class="orbit orbit-2" aria-hidden="true"><span class="chip">PyTorch</span><span class="chip">FAISS</span><span class="chip">MCP</span></div>
+        <div class="avatar" data-src="assets/omar.webp" data-state="idle">
+          <div class="avatar-disc"></div>
+          <div class="avatar-ring"></div>
+          <div class="avatar-stage">
+            <canvas class="avatar-canvas" role="img" aria-label="Portrait of Omar El Nabawi"></canvas>
+          </div>
+          <div class="avatar-status"><span class="pulse"></span><span class="avatar-status-text">Online</span></div>
         </div>
       </div>
     </div>
@@ -118,7 +122,7 @@
           <p>A stateful AI agent built with LangGraph and LangChain, featuring conversation memory, automatic summarization, multi-provider LLM fallback and persistent user context.</p>
           <p>Tool calling for web search and sandboxed device/file operations, with a modular architecture designed for reliable tool execution and extensibility toward voice interaction.</p>
           <div class="project-tags"><span>Python</span><span>LangGraph</span><span>LangChain</span><span>LLM APIs</span><span>STT</span><span>TTS</span></div>
-          <a href="https://github.com/omarelnabawi" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
+          <a href="https://github.com/omarelnabawi/Personal_assistant" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
         </article>
 
         <article class="project-card project-lg fade-in">
@@ -129,7 +133,7 @@
           <h3>Mini RAG System</h3>
           <p>A modular Retrieval-Augmented Generation backend for document ingestion and processing: file validation, text chunking, structured data models and asynchronous MongoDB storage, served through FastAPI and LangChain.</p>
           <div class="project-tags"><span>Python</span><span>FastAPI</span><span>LangChain</span><span>MongoDB</span><span>Docker</span></div>
-          <a href="https://github.com/omarelnabawi" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
+          <a href="https://github.com/omarelnabawi/MINI_RAG" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
         </article>
 
         <article class="project-card fade-in">
@@ -140,6 +144,7 @@
           <h3>NATEK</h3>
           <p>A platform for an interactive, lifelong learning experience, built around a RAG pipeline.</p>
           <div class="project-tags"><span>Python</span><span>RAG</span><span>FastAPI</span><span>Supabase</span><span>Docker</span></div>
+          <a href="https://github.com/omarelnabawi/EDU_SAAS" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
         </article>
 
         <article class="project-card fade-in">
@@ -487,5 +492,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="avatar.js"></script>
 </body>
 </html>

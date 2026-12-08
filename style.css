@@ -197,30 +197,61 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; letter-spac
 }
 .hero-social a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
 
-/* hero visual (placeholder until the animated avatar in v0.3) */
-.hero-visual { position: relative; aspect-ratio: 1; max-width: 440px; width: 100%; margin-inline: auto; }
-.core {
-  position: absolute; inset: 28%; border-radius: 50%; display: grid; place-items: center;
-  font-size: 3rem; color: var(--accent-ink); background: var(--grad);
-  box-shadow: 0 0 80px var(--glow), inset 0 0 30px rgba(255, 255, 255, 0.25);
-  animation: float 6s ease-in-out infinite;
+/* hero visual: animated portrait */
+.hero-visual { position: relative; max-width: 460px; width: 100%; margin-inline: auto; aspect-ratio: 0.9; }
+.avatar { position: absolute; inset: 0; --level: 0; }
+.avatar-disc {
+  position: absolute; left: 6%; right: 6%; bottom: 6%; aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.18), transparent 45%),
+    linear-gradient(160deg, color-mix(in srgb, var(--accent) 55%, transparent), color-mix(in srgb, var(--accent-2) 40%, transparent));
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+  box-shadow: 0 0 90px var(--glow), inset 0 0 50px rgba(255,255,255,0.06);
 }
-@keyframes float { 50% { transform: translateY(-12px); } }
-.orbit { position: absolute; border-radius: 50%; border: 1px dashed var(--border); animation: spin 28s linear infinite; }
-.orbit-1 { inset: 8%; }
-.orbit-2 { inset: -4%; animation-duration: 42s; animation-direction: reverse; }
+.avatar-ring {
+  position: absolute; left: 2%; right: 2%; bottom: 2%; aspect-ratio: 1; border-radius: 50%;
+  border: 2px solid transparent; pointer-events: none; transition: border-color 0.3s, box-shadow 0.3s;
+}
+.avatar[data-state='listening'] .avatar-ring { border-color: var(--accent); animation: ringpulse 1.4s ease-out infinite; }
+.avatar[data-state='thinking'] .avatar-ring { border: 2px dashed var(--accent-2); animation: spin 5s linear infinite; }
+.avatar[data-state='talking'] .avatar-ring {
+  border-color: var(--accent);
+  box-shadow: 0 0 calc(20px + var(--level) * 50px) var(--glow), inset 0 0 calc(var(--level) * 30px) var(--glow);
+}
+@keyframes ringpulse { from { transform: scale(0.96); opacity: 1; } to { transform: scale(1.06); opacity: 0; } }
+
+.avatar-stage { position: absolute; inset: 0; transform-origin: 50% 100%; will-change: transform; }
+.avatar-canvas {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 112%; width: auto; max-width: none;
+  opacity: 0; transition: opacity 0.6s;
+  -webkit-mask-image: linear-gradient(#000 78%, transparent 99%); mask-image: linear-gradient(#000 78%, transparent 99%);
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.35));
+}
+.avatar.is-ready .avatar-canvas { opacity: 1; }
+
+.avatar-status {
+  position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); z-index: 2;
+  display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px;
+  font: 500 0.8rem var(--font-mono); color: var(--text-2); background: var(--surface); border: 1px solid var(--border);
+  box-shadow: var(--shadow); white-space: nowrap;
+}
+
+/* decorative orbits behind the portrait */
+.orbit { position: absolute; border-radius: 50%; border: 1px dashed var(--border); animation: spin 40s linear infinite; pointer-events: none; }
+.orbit-1 { inset: -2% 0 8% 0; }
+.orbit-2 { inset: -10% -8% 0 -8%; animation-duration: 60s; animation-direction: reverse; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .chip {
   position: absolute; padding: 5px 12px; border-radius: 999px; font: 500 0.75rem var(--font-mono);
   background: var(--surface); border: 1px solid var(--border); color: var(--accent); white-space: nowrap;
+  animation: spin 40s linear infinite reverse;
 }
-.orbit-1 .chip:nth-child(1) { top: -14px; left: 50%; transform: translateX(-50%); }
-.orbit-1 .chip:nth-child(2) { bottom: 10%; right: -10px; }
-.orbit-2 .chip:nth-child(1) { top: 14%; left: -20px; }
-.orbit-2 .chip:nth-child(2) { bottom: -12px; left: 40%; }
-.orbit-2 .chip:nth-child(3) { top: 30%; right: -28px; }
-.orbit .chip { animation: spin 28s linear infinite reverse; }
-.orbit-2 .chip { animation-duration: 42s; animation-direction: normal; }
+.orbit-2 .chip { animation-duration: 60s; animation-direction: normal; }
+.orbit-1 .chip:nth-child(1) { top: -14px; left: 50%; margin-left: -30px; }
+.orbit-1 .chip:nth-child(2) { bottom: 14%; right: -6px; }
+.orbit-2 .chip:nth-child(1) { top: 16%; left: -20px; }
+.orbit-2 .chip:nth-child(2) { bottom: -10px; left: 38%; }
+.orbit-2 .chip:nth-child(3) { top: 34%; right: -30px; }
 
 /* ============================================
    ABOUT
@@ -379,7 +410,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; letter-spac
 @media (max-width: 960px) {
   :root { --section-gap: 80px; }
   .hero-grid, .about-content, .education-grid, .contact-content { grid-template-columns: 1fr; }
-  .hero-visual { max-width: 320px; order: -1; }
+  .hero-visual { max-width: 340px; order: -1; }
   .hero { min-height: auto; }
   .skills-grid { grid-template-columns: 1fr 1fr; }
   .skill-featured { grid-column: span 2; }
