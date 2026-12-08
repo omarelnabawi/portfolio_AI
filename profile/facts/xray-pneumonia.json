@@ -1,0 +1,22 @@
+{
+  "slug": "xray-pneumonia",
+  "repo": "x_ray",
+  "visibility": "public",
+  "last_push": "2024-08-14",
+  "file_count": 3,
+  "languages": [
+    {
+      "name": "Jupyter Notebook",
+      "files": 2
+    }
+  ],
+  "dependencies": [],
+  "tests": 0,
+  "has_docker": false,
+  "has_ci": false,
+  "has_readme": true,
+  "readme_chars": 3001,
+  "has_notebooks": true,
+  "model_weights_committed": 0,
+  "env_file_committed": false
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "lungcancer-xray",
+  "repo": "LungCancer_XRay",
+  "visibility": "public",
+  "last_push": "2026-08-26",
+  "file_count": 58,
+  "languages": [
+    {
+      "name": "Python",
+      "files": 12
+    }
+  ],
+  "dependencies": [
+    "matplotlib",
+    "numpy",
+    "opencv-python",
+    "pandas",
+    "scikit-learn",
+    "seaborn",
+    "streamlit",
+    "tensorboard"
+  ],
+  "tests": 0,
+  "has_docker": false,
+  "has_ci": false,
+  "has_readme": true,
+  "readme_chars": 1095,
+  "has_notebooks": false,
+  "model_weights_committed": 8,
+  "env_file_committed": false
+}

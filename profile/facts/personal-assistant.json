@@ -1,0 +1,29 @@
+{
+  "slug": "personal-assistant",
+  "repo": "Personal_assistant-",
+  "visibility": "public",
+  "last_push": "2026-10-18",
+  "file_count": 12,
+  "languages": [
+    {
+      "name": "Python",
+      "files": 7
+    }
+  ],
+  "dependencies": [
+    "groq",
+    "langchain_core",
+    "langchain_google_genai",
+    "langchain_groq",
+    "pydantic",
+    "pydantic_settings"
+  ],
+  "tests": 0,
+  "has_docker": false,
+  "has_ci": false,
+  "has_readme": true,
+  "readme_chars": 4376,
+  "has_notebooks": false,
+  "model_weights_committed": 0,
+  "env_file_committed": false
+}

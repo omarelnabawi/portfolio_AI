@@ -1,0 +1,30 @@
+{
+  "slug": "mini-rag",
+  "repo": "MINI-RAG",
+  "visibility": "public",
+  "last_push": "2026-10-05",
+  "file_count": 34,
+  "languages": [
+    {
+      "name": "Python",
+      "files": 24
+    }
+  ],
+  "dependencies": [
+    "aiofiles",
+    "fastapi",
+    "langchain",
+    "motor",
+    "pydantic-settings",
+    "python-dotenv",
+    "uvicorn"
+  ],
+  "tests": 0,
+  "has_docker": true,
+  "has_ci": false,
+  "has_readme": true,
+  "readme_chars": 5589,
+  "has_notebooks": false,
+  "model_weights_committed": 0,
+  "env_file_committed": false
+}

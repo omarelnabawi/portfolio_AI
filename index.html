@@ -57,6 +57,7 @@
         <div class="hero-buttons">
           <a href="#projects" class="btn btn-primary"><i class="fas fa-code"></i> View Projects</a>
           <a href="#contact" class="btn btn-secondary"><i class="fas fa-paper-plane"></i> Contact Me</a>
+          <a href="assets/omar-experience.pdf" class="btn btn-secondary" download><i class="fas fa-file-pdf"></i> Experience PDF</a>
         </div>
         <div class="hero-social">
           <a href="https://linkedin.com/in/omarelnabawi" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
@@ -119,10 +120,10 @@
             <span class="status status-wip">In progress</span>
           </div>
           <h3>Personal Assistant AI Agent</h3>
-          <p>A stateful AI agent built with LangGraph and LangChain, featuring conversation memory, automatic summarization, multi-provider LLM fallback and persistent user context.</p>
-          <p>Tool calling for web search and sandboxed device/file operations, with a modular architecture designed for reliable tool execution and extensibility toward voice interaction.</p>
-          <div class="project-tags"><span>Python</span><span>LangGraph</span><span>LangChain</span><span>LLM APIs</span><span>STT</span><span>TTS</span></div>
-          <a href="https://github.com/omarelnabawi/Personal_assistant" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
+          <p>A resilient LangChain assistant with a multi-provider model router: it tries three Groq models in turn and falls back to Google Gemini when providers rate-limit or fail. Typed settings (Pydantic) and a bilingual Arabic/English system prompt that returns structured JSON.</p>
+          <p>In progress: conversation memory, LangGraph orchestration, tool calling and voice interaction.</p>
+          <div class="project-tags"><span>Python</span><span>LangChain</span><span>Groq</span><span>Gemini</span><span>Pydantic</span><span>LangGraph (next)</span></div>
+          <a href="https://github.com/omarelnabawi/Personal_assistant-" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
         </article>
 
         <article class="project-card project-lg fade-in">
@@ -131,9 +132,9 @@
             <span class="status status-wip">In progress</span>
           </div>
           <h3>Mini RAG System</h3>
-          <p>A modular Retrieval-Augmented Generation backend for document ingestion and processing: file validation, text chunking, structured data models and asynchronous MongoDB storage, served through FastAPI and LangChain.</p>
+          <p>The ingestion half of a RAG backend: validated file upload, text chunking with LangChain, Pydantic data models and asynchronous MongoDB storage behind FastAPI. Retrieval and generation are next.</p>
           <div class="project-tags"><span>Python</span><span>FastAPI</span><span>LangChain</span><span>MongoDB</span><span>Docker</span></div>
-          <a href="https://github.com/omarelnabawi/MINI_RAG" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
+          <a href="https://github.com/omarelnabawi/MINI-RAG" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
         </article>
 
         <article class="project-card fade-in">
@@ -141,9 +142,9 @@
             <span class="project-icon"><i class="fas fa-graduation-cap"></i></span>
             <span class="status status-wip">In progress</span>
           </div>
-          <h3>NATEK</h3>
-          <p>A platform for an interactive, lifelong learning experience, built around a RAG pipeline.</p>
-          <div class="project-tags"><span>Python</span><span>RAG</span><span>FastAPI</span><span>Supabase</span><span>Docker</span></div>
+          <h3>EDU_SAAS &middot; Arabic AI tutor</h3>
+          <p>An Arabic-first learning platform where students chat with a tutor restricted to the approved lesson text. FastAPI + Next.js, Alembic migrations, ~80 tests, built spec-first with Spec Kit.</p>
+          <div class="project-tags"><span>FastAPI</span><span>Next.js</span><span>SQLAlchemy</span><span>Docker</span><span>Supabase</span></div>
           <a href="https://github.com/omarelnabawi/EDU_SAAS" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
         </article>
 
@@ -161,6 +162,7 @@
       </div>
 
       <div class="earlier fade-in">
+        <a class="project-link" href="assets/omar-experience.pdf" target="_blank" rel="noopener" style="margin:0 0 18px"><i class="fas fa-file-pdf"></i> Full write-up of every project, verified from GitHub (PDF)</a>
         <h3>Earlier work</h3>
         <ul>
           <li><a href="https://github.com/omarelnabawi/Sentiment_analysis-LSTM-" target="_blank" rel="noopener">Sentiment Analysis (LSTM)</a><span>TensorFlow &middot; NLP</span></li>

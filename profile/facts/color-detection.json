@@ -1,0 +1,25 @@
+{
+  "slug": "color-detection",
+  "repo": "P1_Detect_color",
+  "visibility": "public",
+  "last_push": "2026-01-24",
+  "file_count": 5,
+  "languages": [
+    {
+      "name": "Python",
+      "files": 2
+    }
+  ],
+  "dependencies": [
+    "numpy",
+    "opencv-python"
+  ],
+  "tests": 0,
+  "has_docker": false,
+  "has_ci": false,
+  "has_readme": true,
+  "readme_chars": 1324,
+  "has_notebooks": false,
+  "model_weights_committed": 0,
+  "env_file_committed": false
+}

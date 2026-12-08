@@ -1,0 +1,22 @@
+{
+  "slug": "house-price",
+  "repo": "Bharat-House_prediction",
+  "visibility": "public",
+  "last_push": "2024-08-09",
+  "file_count": 4,
+  "languages": [
+    {
+      "name": "Python",
+      "files": 1
+    }
+  ],
+  "dependencies": [],
+  "tests": 0,
+  "has_docker": false,
+  "has_ci": false,
+  "has_readme": true,
+  "readme_chars": 1770,
+  "has_notebooks": false,
+  "model_weights_committed": 1,
+  "env_file_committed": false
+}
