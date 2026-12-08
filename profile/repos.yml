@@ -8,11 +8,8 @@ repos:
   - {slug: personal-assistant, repo: Personal_assistant-, clone_dir: personal_assistant-, tier: feature, last_push: "2026-10-18"}
   - {slug: mini-rag, repo: MINI-RAG, clone_dir: mini-rag, tier: feature, last_push: "2026-10-05"}
   - {slug: edu-saas, repo: EDU_SAAS, clone_dir: edu_saas, tier: feature, last_push: "2026-12-07"}
-  - {slug: gen-ai-ticket-api, repo: Gen_AI_Fundamintal, clone_dir: gen_ai_fundamintal, tier: feature, last_push: "2026-08-20"}
   - {slug: lungcancer-xray, repo: LungCancer_XRay, clone_dir: lungcancer_xray, tier: feature, last_push: "2026-08-26"}
   - {slug: ocr-comparison, repo: Text-detection-with-Python, clone_dir: text-detection-with-python, tier: feature, last_push: "2026-02-14"}
   # ---- appendix (one-liners taken from each repo's README) ----
   - {slug: face-blurring, repo: Face_Blurring, clone_dir: face_blurring, tier: appendix, last_push: "2026-02-17", blurb: "Streamlit app that detects and blurs faces in images, videos and live webcam (OpenCV, MediaPipe)."}
-  - {slug: sentiment-lstm, repo: Sentiment_analysis-LSTM-, clone_dir: sentiment_analysis-lstm-, tier: appendix, last_push: "2026-02-13", blurb: "LSTM sentiment classifier on the IMDB 50K reviews; README reports ~90% validation accuracy after 5 epochs (TensorFlow/Keras)."}
   - {slug: handwritten-ocr, repo: Handwritten-Detection, clone_dir: handwritten-detection, tier: appendix, last_push: "2024-09-18", blurb: "Streamlit OCR app (EasyOCR) with adaptive thresholding controls and English/Arabic selection."}
-  - {slug: chatbot, repo: Codasoft_chatbot-, clone_dir: codasoft_chatbot-, tier: appendix, last_push: "2024-07-28", blurb: "Chatbot with a rule-based mode and a Microsoft transformer mode in Streamlit (CODSOFT)."}
