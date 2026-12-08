@@ -7,7 +7,7 @@ last_push: 2026-10
 stack: [Python, FastAPI, LangChain, MongoDB (Motor), Docker, Pydantic]
 ---
 ## What it is
-A modular backend for the ingestion half of a Retrieval-Augmented Generation system, documented step by step in the README (one section per build stage).
+A modular backend for the ingestion half of a Retrieval-Augmented Generation system, documented step by step in the README as per-lesson notes (tut_04 to tut_07), i.e. it follows a guided build-along structure rather than an original design.
 
 ## What is built (verified in the repository)
 - **File upload API** (FastAPI): validates file type and size, creates the project folder if needed, and stores files under a unique cleaned name; failures return typed messages through enums.

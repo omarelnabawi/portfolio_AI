@@ -16,6 +16,7 @@ An Arabic-first educational platform for Egyptian preparatory-stage students. A 
 - **Conversation memory**: persisted conversations, rolling summaries, sessions, and a learning-profile write.
 - **Security**: JWT handling with JWKS verification paths, rate limiting, CORS tests, and a guard that blocks the development login outside dev mode.
 - **Quality**: roughly 80 backend tests (unit, integration, contract) and a handful of frontend tests; scripts for seeding, a smoke API run, and performance measurement; Docker and Docker Compose files.
+- **How it was built**: the project owner (Omar) wrote the product brief and approved every specification and version; implementation was carried out by AI coding agents (OpenCode as implementer, Claude Code as planner/reviewer) under written rules in `AGENTS.md` and per-version hand-off documents, with tests as the acceptance gate. This is a spec-driven, agent-assisted workflow, not hand-written code.
 - **Process**: spec-driven development with Spec Kit - a project constitution, two feature specs (student text learning, academic administration), plans, tasks, verification notes, an AI evaluation rubric, a decisions log and a versioned roadmap.
 
 ## Not built yet / open items (stated in the repo's own docs)

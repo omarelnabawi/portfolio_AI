@@ -12,4 +12,3 @@ repos:
   - {slug: ocr-comparison, repo: Text-detection-with-Python, clone_dir: text-detection-with-python, tier: feature, last_push: "2026-02-14"}
   # ---- appendix (one-liners taken from each repo's README) ----
   - {slug: face-blurring, repo: Face_Blurring, clone_dir: face_blurring, tier: appendix, last_push: "2026-02-17", blurb: "Streamlit app that detects and blurs faces in images, videos and live webcam (OpenCV, MediaPipe)."}
-  - {slug: handwritten-ocr, repo: Handwritten-Detection, clone_dir: handwritten-detection, tier: appendix, last_push: "2024-09-18", blurb: "Streamlit OCR app (EasyOCR) with adaptive thresholding controls and English/Arabic selection."}
