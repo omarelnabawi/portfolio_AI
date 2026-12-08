@@ -23,7 +23,7 @@
     <strong>How this document was made.</strong> The project pages below are written from the public
     GitHub repositories at {{ cv.links.github | replace('https://', '') }}. Each page separates what the code
     contains today from what is planned, and the "Verified from repository" boxes are counted directly
-    from the files (languages, dependencies, tests). Private repositories are not included.
+    from the files (languages, dependencies, tests). Private repositories are not included; a project whose code is private is described by its idea only and is marked as such.
     Generated {{ generated }}.
   </div>
 </section>
@@ -52,11 +52,12 @@
     <h3>{{ p.title }}</h3>
     <div class="meta">
       <span class="status">{{ p.status }}</span>
-      <a href="{{ p.repo }}">{{ p.repo | replace('https://', '') }}</a>
+      {% if p.repo %}<a href="{{ p.repo }}">{{ p.repo | replace('https://', '') }}</a>{% else %}<span>Private repository - description only</span>{% endif %}
     </div>
     <div class="chips" style="margin-top:2.5mm">{% for s in p.stack %}<span class="chip">{{ s }}</span>{% endfor %}</div>
   </header>
   {{ p.html | safe }}
+  {% if p.facts %}
   <div class="facts">
     <h5>Verified from repository</h5>
     <dl>
@@ -68,6 +69,7 @@
       <dt>Last updated</dt><dd>{{ p.facts.last_push }}</dd>
     </dl>
   </div>
+  {% endif %}
 </article>
 {% endfor %}
 

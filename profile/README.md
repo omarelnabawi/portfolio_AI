@@ -9,7 +9,7 @@ The Experience PDF (and, from v0.5, the RAG index) are generated from these file
 | `projects/*.md` | one write-up per feature project: **What is built (verified)** / **Not built yet** | reviewed by you |
 | `facts/*.json` | counted from the code by `ingest/collect_facts.py` (languages, libraries, tests, Docker) | generated |
 
-Rules: private repositories are never listed or ingested; a project page only claims what the code
+Rules: private repositories are never cloned or ingested. A private project may appear as a `concept` page (idea and architecture only, no repo link, no client names or figures); a project page only claims what the code
 contains and puts everything else under "Not built yet".
 
 ## Rebuild

@@ -283,6 +283,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; letter-spac
 .project-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: var(--shadow); }
 .project-card:hover::before { transform: scaleX(1); }
 .project-card:not(.project-lg) { grid-column: span 3; }
+.projects-grid .project-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .project-card h3 { font-size: 1.3rem; margin-bottom: 12px; }
 .project-card p { color: var(--text-2); font-size: 0.95rem; margin-bottom: 12px; }
 

@@ -33,9 +33,11 @@ def load_project(path: Path, facts_dir: Path) -> dict:
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
     meta, body = yaml.safe_load(m.group(1)), m.group(2)
     html = markdown.markdown(body.replace("\n## ", "\n#### ").replace("## ", "#### ", 1), extensions=["sane_lists"])
-    facts = json.loads((facts_dir / f"{meta['slug']}.json").read_text())
-    last_push = str(facts.get("last_push") or meta.get("last_push") or "")
-    facts["last_push"] = last_push
+    facts_file = facts_dir / f"{meta['slug']}.json"
+    facts = None
+    if meta.get("repo") and facts_file.exists():
+        facts = json.loads(facts_file.read_text())
+        facts["last_push"] = str(facts.get("last_push") or meta.get("last_push") or "")
     return {**meta, "html": html, "facts": facts}
 
 
@@ -44,7 +46,7 @@ def build_html() -> Path:
     repos = yaml.safe_load((PROFILE / "repos.yml").read_text())["repos"]
     facts_dir = PROFILE / "facts"
 
-    projects = [load_project(PROFILE / "projects" / f"{r['slug']}.md", facts_dir) for r in repos if r["tier"] == "feature"]
+    projects = [load_project(PROFILE / "projects" / f"{r['slug']}.md", facts_dir) for r in repos if r["tier"] in ("feature", "concept")]
 
     appendix = []
     for r in repos:

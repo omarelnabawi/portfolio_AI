@@ -131,6 +131,8 @@ def main() -> None:
     for meta in repos:
         if args.only and meta["slug"] not in args.only:
             continue
+        if meta.get("tier") == "concept":      # private project: never read from a clone
+            continue
         clone = args.repos_dir / meta["clone_dir"]
         if not clone.exists():
             print(f"skip {meta['slug']}: no clone at {clone}")
