@@ -1,84 +1,84 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const root = document.documentElement;
   const navbar = document.querySelector('.navbar');
   const hamburger = document.querySelector('.hamburger');
   const navLinks = document.querySelector('.nav-links');
   const navAnchors = document.querySelectorAll('.nav-links a');
   const sections = document.querySelectorAll('section[id]');
 
+  /* ---------- theme toggle ---------- */
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const syncThemeColor = () => {
+    if (themeMeta) themeMeta.content = root.dataset.theme === 'light' ? '#f6f7fb' : '#0b0d12';
+  };
+  syncThemeColor();
+  document.querySelector('.theme-toggle').addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    localStorage.setItem('theme', next);
+    syncThemeColor();
+  });
+
+  /* ---------- mobile menu ---------- */
+  const closeMenu = () => {
+    hamburger.classList.remove('active');
+    navLinks.classList.remove('open');
+    document.body.style.overflow = '';
+  };
   hamburger.addEventListener('click', () => {
     hamburger.classList.toggle('active');
     navLinks.classList.toggle('open');
     document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
   });
+  navAnchors.forEach(link => link.addEventListener('click', closeMenu));
 
-  navAnchors.forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('active');
-      navLinks.classList.remove('open');
-      document.body.style.overflow = '';
-    });
-  });
-
-  window.addEventListener('scroll', () => {
+  /* ---------- navbar state + active link ---------- */
+  const onScroll = () => {
     navbar.classList.toggle('scrolled', window.scrollY > 50);
-
     let current = '';
     sections.forEach(section => {
-      const top = section.offsetTop - 120;
-      if (window.scrollY >= top) {
-        current = section.getAttribute('id');
-      }
+      if (window.scrollY >= section.offsetTop - 140) current = section.id;
     });
-
     navAnchors.forEach(link => {
       link.classList.toggle('active', link.getAttribute('href') === '#' + current);
     });
-  });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  const observer = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    },
+  /* ---------- reveal on scroll ---------- */
+  const reveal = new IntersectionObserver(
+    entries => entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        reveal.unobserve(e.target);
+      }
+    }),
     { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
   );
+  document.querySelectorAll('.fade-in').forEach(el => reveal.observe(el));
 
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-  const barObserver = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const fill = entry.target.querySelector('.skill-bar-fill, .language-bar-fill');
-          if (fill) {
-            fill.style.width = fill.dataset.width;
-          }
-        }
-      });
-    },
+  /* ---------- language bars ---------- */
+  const bars = new IntersectionObserver(
+    entries => entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.dataset.width;
+        bars.unobserve(e.target);
+      }
+    }),
     { threshold: 0.3 }
   );
+  document.querySelectorAll('.language-bar-fill').forEach(el => bars.observe(el));
 
-  document.querySelectorAll('.skill-bar, .language-bar').forEach(el => barObserver.observe(el));
-
-  const form = document.querySelector('.contact-form');
+  /* ---------- contact form (mailto: no backend needed) ---------- */
+  const form = document.getElementById('contact-form');
   if (form) {
     form.addEventListener('submit', e => {
       e.preventDefault();
-      const btn = form.querySelector('.btn-primary');
-      const original = btn.textContent;
-      btn.textContent = 'Message Sent!';
-      btn.style.opacity = '0.7';
-      btn.disabled = true;
-      setTimeout(() => {
-        btn.textContent = original;
-        btn.style.opacity = '1';
-        btn.disabled = false;
-        form.reset();
-      }, 2500);
+      const data = new FormData(form);
+      const body = `${data.get('message')}\n\n— ${data.get('name')} (${data.get('email')})`;
+      const url = `mailto:${form.dataset.to}?subject=${encodeURIComponent(data.get('subject'))}&body=${encodeURIComponent(body)}`;
+      window.location.href = url;
     });
   }
 });
