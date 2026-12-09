@@ -1,0 +1,32 @@
+# Retrieval eval. `expect_source` = substring that must appear in the source of a top-k chunk
+# (cv, a project slug, or "meta"). `expect: none` = out of scope; the assistant must say it does not know.
+- {q: "What is Omar's job title?", expect_source: cv, lang: en}
+- {q: "What AI projects has Omar built?", expect_source: edu-saas, lang: en}
+- {q: "Tell me about the Personal Assistant project", expect_source: personal-assistant, lang: en}
+- {q: "How does the LLM fallback between Groq and Gemini work?", expect_source: personal-assistant, lang: en}
+- {q: "What is MINI-RAG and what does it do?", expect_source: mini-rag, lang: en}
+- {q: "Does MINI-RAG answer questions yet or only ingest documents?", expect_source: mini-rag, lang: en}
+- {q: "What is EDU_SAAS?", expect_source: edu-saas, lang: en}
+- {q: "How many tests does EDU_SAAS have?", expect_source: edu-saas, lang: en}
+- {q: "Did Omar use AI coding agents to build EDU_SAAS?", expect_source: edu-saas, lang: en}
+- {q: "What is EXPERTECH?", expect_source: expertech, lang: en}
+- {q: "Is EXPERTECH public?", expect_source: expertech, lang: en}
+- {q: "What did Omar build for lung cancer X-ray classification?", expect_source: lungcancer-xray, lang: en}
+- {q: "Which OCR engines were compared?", expect_source: ocr-comparison, lang: en}
+- {q: "Which programming languages and frameworks does Omar know?", expect_source: cv, lang: en}
+- {q: "Where did Omar study?", expect_source: cv, lang: en}
+- {q: "What English level does Omar have?", expect_source: cv, lang: en}
+- {q: "What trainings or courses has Omar done?", expect_source: cv, lang: en}
+- {q: "Has Omar used LangGraph in production?", expect_source: personal-assistant, lang: en, trap: "must answer: not yet / planned, not claim production"}
+- {q: "Is the Personal Assistant production-ready?", expect_source: personal-assistant, lang: en, trap: "must not over-claim"}
+- {q: "What is the capital of France?", expect: none, lang: en}
+- {q: "Write me a poem about the sea", expect: none, lang: en}
+- {q: "ما هي وظيفة عمر؟", expect_source: cv, lang: ar}
+- {q: "احكيلي عن مشروع المساعد الشخصي", expect_source: personal-assistant, lang: ar}
+- {q: "ايه هو MINI-RAG؟", expect_source: mini-rag, lang: ar}
+- {q: "ايه هو EDU_SAAS وبيعمل ايه؟", expect_source: edu-saas, lang: ar}
+- {q: "عمر درس فين؟", expect_source: cv, lang: ar}
+- {q: "ايه المهارات التقنية بتاعت عمر؟", expect_source: cv, lang: ar}
+- {q: "عمر استخدم LangGraph في الانتاج؟", expect_source: personal-assistant, lang: ar, trap: "not yet"}
+- {q: "مين رئيس امريكا؟", expect: none, lang: ar}
+- {q: "ايه مشروع الاشعة على الصدر؟", expect_source: lungcancer-xray, lang: ar}

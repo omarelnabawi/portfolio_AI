@@ -1,2 +1,6 @@
 ingest/build/
 __pycache__/
+backend/index/
+backend/.env
+__pycache__/
+.pytest_cache/
