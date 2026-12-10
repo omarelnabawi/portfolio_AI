@@ -1,512 +1,322 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Omar El Nabawi | AI Engineer</title>
-  <meta name="description" content="AI Engineer building RAG systems, AI agents and production-oriented ML applications with Python, LangChain, LangGraph and PyTorch.">
+  <meta name="description" content="AI Engineer building RAG systems, AI agents and applied ML applications. Available from January 2027. Open to remote, hybrid, on-site and relocation.">
   <link rel="canonical" href="https://omarelnabawi.github.io/portfolio_AI/">
   <meta property="og:title" content="Omar El Nabawi | AI Engineer">
+  <meta property="og:description" content="RAG systems, AI agents and applied ML. Ask my AI assistant about my projects.">
   <meta property="og:url" content="https://omarelnabawi.github.io/portfolio_AI/">
+  <meta property="og:image" content="https://omarelnabawi.github.io/portfolio_AI/assets/omar.webp">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#0b0d12">
+  <meta name="theme-color" content="#f5f2ec">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Omar El Nabawi","jobTitle":"AI Engineer","email":"mailto:omarelnabawi@gmail.com","url":"https://omarelnabawi.github.io/portfolio_AI/","sameAs":["https://github.com/omarelnabawi","https://www.linkedin.com/in/omarelnabawi/"],"alumniOf":"6 October University","address":{"@type":"PostalAddress","addressRegion":"Menofia","addressCountry":"EG"}}
+  </script>
   <script>
     (function () {
-      var saved = localStorage.getItem('theme');
-      var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-      document.documentElement.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+      var r = document.documentElement;
+      var theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var lang = localStorage.getItem('lang') || 'en';
+      r.setAttribute('data-theme', theme);
+      r.lang = lang; r.dir = lang === 'ar' ? 'rtl' : 'ltr';
     })();
   </script>
 </head>
 <body>
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="ar">تخطَّ إلى المحتوى</span></a>
 
-  <!-- NAVBAR -->
-  <nav class="navbar">
-    <div class="container">
-      <a href="#hero" class="nav-logo"><span class="logo-mark">ON</span> Omar El Nabawi</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <div class="nav-actions">
-        <button class="theme-toggle" aria-label="Toggle light / dark theme">
-          <i class="fas fa-moon icon-moon"></i>
-          <i class="fas fa-sun icon-sun"></i>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top">Omar El Nabawi</a>
+      <nav id="menu" aria-label="Main">
+        <a href="#faq"><span lang="en">Quick answers</span><span lang="ar">إجابات سريعة</span></a>
+        <a href="#projects"><span lang="en">Projects</span><span lang="ar">المشاريع</span></a>
+        <a href="#experience"><span lang="en">Experience</span><span lang="ar">الخبرات</span></a>
+        <a href="#skills"><span lang="en">Skills</span><span lang="ar">المهارات</span></a>
+        <a href="#education"><span lang="en">Education</span><span lang="ar">التعليم</span></a>
+        <a href="#contact"><span lang="en">Contact</span><span lang="ar">التواصل</span></a>
+      </nav>
+      <div class="nav-tools">
+        <button class="pill" id="lang-toggle" type="button" aria-label="Switch language / تغيير اللغة"><span lang="en">عربي</span><span lang="ar">English</span></button>
+        <button class="pill icon" id="theme-toggle" type="button" aria-label="Toggle light / dark theme">
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
-        <button class="hamburger" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
-        </button>
+        <button class="pill icon burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <span class="hero-label"><span class="pulse"></span> Open to full-time, part-time &amp; freelance</span>
-        <h1>Hi, I'm <span class="gradient-text">Omar El Nabawi</span></h1>
-        <h2>AI Engineer &mdash; RAG, Agents &amp; Applied ML</h2>
-        <p>I build AI systems end to end: from data preparation and model development to deployment and evaluation. Currently focused on Generative AI, RAG pipelines and tool-calling agents with LangChain and LangGraph.</p>
-        <div class="hero-buttons">
-          <a href="#projects" class="btn btn-primary"><i class="fas fa-code"></i> View Projects</a>
-          <a href="#contact" class="btn btn-secondary"><i class="fas fa-paper-plane"></i> Contact Me</a>
-          <a href="assets/omar-experience.pdf" class="btn btn-secondary" download><i class="fas fa-file-pdf"></i> Experience PDF</a>
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="kicker"><span lang="en">AI Engineer · Egypt</span><span lang="ar">مهندس ذكاء اصطناعي · مصر</span></p>
+          <h1>Omar El Nabawi</h1>
+          <p class="lead"><span lang="en">I build RAG systems and AI agents, from data preparation to deployment and evaluation.</span><span lang="ar">أبني أنظمة RAG ووكلاء ذكاء اصطناعي، من تجهيز البيانات حتى النشر والتقييم.</span></p>
+          <p class="sub"><span lang="en">Hands-on through six training programs and project work. Right now I'm building retrieval systems, tutors and assistants with Python, FastAPI, LangChain and PyTorch.</span><span lang="ar">خبرة عملية من خلال ست برامج تدريبية ومشاريع. أعمل حاليًا على أنظمة استرجاع ومعلّمين ذكيين ومساعدين باستخدام Python وFastAPI وLangChain وPyTorch.</span></p>
+          <div class="actions">
+            <a class="btn primary" href="assets/omar-cv.pdf" download>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+              <span lang="en">Download CV</span><span lang="ar">تحميل السيرة الذاتية</span></a>
+            <button class="btn" type="button" data-open-chat>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 20.5l1.5-5.3A8 8 0 1 1 21 12z"/></svg>
+              <span lang="en">Ask my AI assistant</span><span lang="ar">اسأل مساعدي الذكي</span></button>
+            <a class="btn" href="#projects"><span lang="en">See projects</span><span lang="ar">المشاريع</span></a>
+          </div>
         </div>
-        <div class="hero-social">
-          <a href="https://linkedin.com/in/omarelnabawi" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="https://github.com/omarelnabawi" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="mailto:omarelnabawi@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <figure class="portrait">
+          <div class="portrait-frame"><img id="portrait-img" src="assets/omar.webp" alt="Omar El Nabawi" width="1086" height="1448" fetchpriority="high"></div>
+          <figcaption><span lang="en">Available from January 2027</span><span lang="ar">متاح من يناير 2027</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- AT A GLANCE -->
+    <section class="glance" aria-label="At a glance">
+      <div class="wrap glance-grid">
+        <div><span class="k"><span lang="en">Availability</span><span lang="ar">التوفّر</span></span><span class="v"><span lang="en">From January 2027</span><span lang="ar">من يناير 2027</span></span></div>
+        <div><span class="k"><span lang="en">Work setup</span><span lang="ar">نمط العمل</span></span><span class="v"><span lang="en">Remote, hybrid, on-site, relocation</span><span lang="ar">عن بُعد، هجين، حضوري، أو الانتقال</span></span></div>
+        <div><span class="k"><span lang="en">Location</span><span lang="ar">الموقع</span></span><span class="v"><span lang="en">Menofia, Egypt</span><span lang="ar">المنوفية، مصر</span></span></div>
+        <div><span class="k"><span lang="en">Languages</span><span lang="ar">اللغات</span></span><span class="v"><span lang="en">Arabic · English B1+ · German A2</span><span lang="ar">العربية · الإنجليزية B1+ · الألمانية A2</span></span></div>
+        <div><span class="k"><span lang="en">Focus</span><span lang="ar">التركيز</span></span><span class="v"><span lang="en">RAG, agents, applied ML</span><span lang="ar">RAG، الوكلاء، تعلّم الآلة التطبيقي</span></span></div>
+      </div>
+    </section>
+
+    <!-- QUICK ANSWERS -->
+    <section id="faq">
+      <div class="wrap">
+        <h2><span lang="en">Quick answers</span><span lang="ar">إجابات سريعة</span></h2>
+        <p class="intro"><span lang="en">The questions recruiters and engineers usually ask, answered straight. The same answers are available in the chat assistant.</span><span lang="ar">الأسئلة التي يطرحها المسؤولون عن التوظيف والمهندسون عادةً، مع إجابات مباشرة. نفس الإجابات متاحة في المساعد الذكي.</span></p>
+        <div class="faq-cols">
+          <div>
+            <h3><span lang="en">For recruiters</span><span lang="ar">للتوظيف</span></h3>
+            <details class="qa" data-q="hr-role"><summary><span lang="en">What kind of role are you looking for?</span><span lang="ar">ما نوع الوظيفة التي تبحث عنها؟</span></summary>
+              <p><span lang="en">AI Engineer roles focused on RAG, agents and applied ML. Open to full-time, part-time and freelance work.</span><span lang="ar">وظائف مهندس ذكاء اصطناعي تركّز على RAG والوكلاء وتعلّم الآلة التطبيقي. متاح للعمل بدوام كامل أو جزئي أو كمستقل.</span></p></details>
+            <details class="qa" data-q="hr-when"><summary><span lang="en">When are you available?</span><span lang="ar">متى تكون متاحًا؟</span></summary>
+              <p><span lang="en">From January 2027.</span><span lang="ar">من يناير 2027.</span></p></details>
+            <details class="qa" data-q="hr-where"><summary><span lang="en">Where are you based, and do you relocate?</span><span lang="ar">أين تقيم، وهل تقبل الانتقال؟</span></summary>
+              <p><span lang="en">I'm in Menofia, Egypt. I'm open to remote, hybrid and on-site work, and to relocation.</span><span lang="ar">أقيم في المنوفية، مصر. أقبل العمل عن بُعد أو بنظام هجين أو حضوريًا، كما أقبل الانتقال.</span></p></details>
+            <details class="qa" data-q="hr-level"><summary><span lang="en">How much experience do you have?</span><span lang="ar">ما مقدار خبرتك؟</span></summary>
+              <p><span lang="en">My experience comes from six training programs (DEPI, NTI, Huawei x NTI, BHARAT, CODSOFT) and from project work. I have not held a full-time industry role yet; the projects below show what I can build.</span><span lang="ar">خبرتي من ست برامج تدريبية (DEPI وNTI وHuawei x NTI وBHARAT وCODSOFT) ومن العمل على المشاريع. لم أشغل وظيفة بدوام كامل في الصناعة بعد، والمشاريع أدناه تُظهر ما أستطيع بناءه.</span></p></details>
+            <details class="qa" data-q="hr-lang"><summary><span lang="en">Which languages do you speak?</span><span lang="ar">ما اللغات التي تتحدثها؟</span></summary>
+              <p><span lang="en">Arabic (native), English (intermediate, B1 upper) and German (beginner, A2).</span><span lang="ar">العربية (لغة أم)، والإنجليزية (متوسط، B1 Upper)، والألمانية (مبتدئ، A2).</span></p></details>
+            <details class="qa" data-q="hr-edu"><summary><span lang="en">What is your education?</span><span lang="ar">ما مؤهلك الدراسي؟</span></summary>
+              <p><span lang="en">B.Sc. in Electronics &amp; Communication Engineering, 6 October University, Giza (2018–2023).</span><span lang="ar">بكالوريوس هندسة الإلكترونيات والاتصالات، جامعة 6 أكتوبر، الجيزة (2018–2023).</span></p></details>
+          </div>
+          <div>
+            <h3><span lang="en">For engineers</span><span lang="ar">للمهندسين</span></h3>
+            <details class="qa" data-q="tech-best"><summary><span lang="en">Which project should I look at first?</span><span lang="ar">أي مشروع أنظر إليه أولًا؟</span></summary>
+              <p><span lang="en">EDU_SAAS: an Arabic tutor that answers only from the approved lesson text, with about 80 backend tests. Then this site's own assistant: a hybrid-retrieval RAG backend with an evaluation set and 22 tests.</span><span lang="ar">EDU_SAAS: معلّم عربي يجيب فقط من نص الدرس المعتمد، مع نحو 80 اختبارًا للـ backend. ثم مساعد هذا الموقع: backend خاص بنظام RAG بالاسترجاع الهجين مع مجموعة تقييم و22 اختبارًا.</span></p></details>
+            <details class="qa" data-q="tech-rag"><summary><span lang="en">What have you built with RAG?</span><span lang="ar">ماذا بنيت باستخدام RAG؟</span></summary>
+              <p><span lang="en">This site's assistant: BM25 plus FAISS dense search fused with reciprocal-rank fusion, multilingual embeddings, Arabic query rewriting, streamed answers and a 30-question evaluation set. Mini RAG covers the ingestion half (upload, chunking, async MongoDB).</span><span lang="ar">مساعد هذا الموقع: بحث BM25 مع بحث FAISS الكثيف مدمجَين بـ reciprocal-rank fusion، وembeddings متعددة اللغات، وإعادة صياغة الاستعلام العربي، وإجابات متدفقة، ومجموعة تقييم من 30 سؤالًا. أما Mini RAG فيغطي نصف الإدخال (الرفع والتقطيع وMongoDB غير المتزامن).</span></p></details>
+            <details class="qa" data-q="tech-agents"><summary><span lang="en">Have you used LangGraph or built agents in production?</span><span lang="ar">هل استخدمت LangGraph أو بنيت وكلاء في بيئة إنتاج؟</span></summary>
+              <p><span lang="en">Not in production yet. My Personal Assistant has a multi-provider model router (three Groq models, then Gemini). Memory, LangGraph orchestration and tool calling are in progress, and I'm studying agents and multi-agent design in the DEPI program.</span><span lang="ar">ليس في بيئة إنتاج بعد. مساعدي الشخصي فيه router لعدة موديلات (ثلاثة من Groq ثم Gemini). الذاكرة وLangGraph وtool calling قيد التنفيذ، وأدرس الوكلاء وتصميم الأنظمة متعددة الوكلاء في برنامج DEPI.</span></p></details>
+            <details class="qa" data-q="tech-ai-coding"><summary><span lang="en">How do you use AI coding agents?</span><span lang="ar">كيف تستخدم وكلاء البرمجة بالذكاء الاصطناعي؟</span></summary>
+              <p><span lang="en">On EDU_SAAS I wrote the product brief and approved every specification; AI coding agents (OpenCode, Claude Code) implemented under written rules, with tests as the acceptance gate. It is a spec-driven workflow, not hand-written code.</span><span lang="ar">في EDU_SAAS كتبت وثيقة المنتج ووافقت على كل مواصفة؛ ونفّذ وكلاء البرمجة (OpenCode وClaude Code) وفق قواعد مكتوبة، مع الاختبارات كبوابة قبول. هو أسلوب يعتمد على المواصفات أولًا وليس كودًا مكتوبًا يدويًا.</span></p></details>
+            <details class="qa" data-q="tech-stack"><summary><span lang="en">What is your main stack?</span><span lang="ar">ما أدواتك الأساسية؟</span></summary>
+              <p><span lang="en">Python, FastAPI, LangChain, PyTorch, scikit-learn, FAISS, Docker and pytest; LLM APIs from Groq and Gemini; MongoDB and SQLAlchemy for data.</span><span lang="ar">Python وFastAPI وLangChain وPyTorch وscikit-learn وFAISS وDocker وpytest؛ وواجهات LLM من Groq وGemini؛ وMongoDB وSQLAlchemy للبيانات.</span></p></details>
+            <details class="qa" data-q="tech-limits"><summary><span lang="en">What is not built yet?</span><span lang="ar">ما الذي لم يُبنَ بعد؟</span></summary>
+              <p><span lang="en">Mini RAG has no retrieval yet; the Personal Assistant has no memory or tools yet; EDU_SAAS runs on a mock tutor and demo data until live services are verified; EXPERTECH's AI layer is planned. Each project card states its status.</span><span lang="ar">Mini RAG لا يحتوي على الاسترجاع بعد؛ والمساعد الشخصي بلا ذاكرة أو أدوات بعد؛ وEDU_SAAS يعمل بمعلّم تجريبي وبيانات عرض حتى يتم التحقق من الخدمات الحيّة؛ وطبقة الذكاء الاصطناعي في EXPERTECH مخططة. كل بطاقة مشروع تذكر حالته.</span></p></details>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="hero-visual">
-        <div class="orbit orbit-1" aria-hidden="true"><span class="chip">RAG</span><span class="chip">LangGraph</span></div>
-        <div class="orbit orbit-2" aria-hidden="true"><span class="chip">PyTorch</span><span class="chip">FAISS</span><span class="chip">MCP</span></div>
-        <div class="avatar" data-src="assets/omar.webp" data-state="idle">
-          <div class="avatar-disc"></div>
-          <div class="avatar-ring"></div>
-          <div class="avatar-stage">
-            <canvas class="avatar-canvas" role="img" aria-label="Portrait of Omar El Nabawi"></canvas>
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="wrap">
+        <h2><span lang="en">Projects</span><span lang="ar">المشاريع</span></h2>
+        <p class="intro"><span lang="en">Each card says what is built and what is still in progress.</span><span lang="ar">كل بطاقة توضّح ما تم بناؤه وما هو قيد التنفيذ.</span> <a href="assets/omar-experience.pdf" target="_blank" rel="noopener"><span lang="en">Full write-up (PDF)</span><span lang="ar">الشرح الكامل (PDF)</span></a></p>
+        <div class="cards">
+
+          <article class="card wide">
+            <div class="card-top"><h3><span lang="en">AI Portfolio Assistant</span><span lang="ar">مساعد البورتفوليو الذكي</span></h3><span class="chip wip"><span lang="en">Backend built · chat in progress</span><span lang="ar">الـ backend جاهز · الشات قيد التنفيذ</span></span></div>
+            <p><span lang="en">The assistant on this page. A RAG backend answers questions about my profile in Arabic and English with hybrid retrieval (BM25 + FAISS), streamed answers and a Groq-to-Gemini fallback. It cites its sources and says so when it does not know.</span><span lang="ar">المساعد الموجود في هذه الصفحة. يجيب backend خاص بنظام RAG عن أسئلة حول ملفي بالعربية والإنجليزية باستخدام استرجاع هجين (BM25 + FAISS) وإجابات متدفقة وبديل تلقائي من Groq إلى Gemini. يذكر مصادره ويصرّح عندما لا يعرف.</span></p>
+            <ul class="tags"><li>Python</li><li>FastAPI</li><li>FAISS</li><li>BM25</li><li>Groq</li><li>Gemini</li><li>pytest</li></ul>
+            <a class="more" href="https://github.com/omarelnabawi/portfolio_AI" target="_blank" rel="noopener">GitHub ↗</a>
+          </article>
+
+          <article class="card wide">
+            <div class="card-top"><h3>EDU_SAAS · <span lang="en">Arabic AI tutor</span><span lang="ar">معلّم عربي بالذكاء الاصطناعي</span></h3><span class="chip wip"><span lang="en">Demo-ready MVP</span><span lang="ar">نموذج أولي جاهز للعرض</span></span></div>
+            <p><span lang="en">An Arabic-first platform where students chat with a tutor limited to the approved lesson text; off-topic questions are politely declined. FastAPI + Next.js, Alembic migrations, JWT verification, rate limiting and about 80 backend tests. Built spec-first (Spec Kit) and implemented by AI coding agents under my specifications.</span><span lang="ar">منصة عربية أولًا يحاور فيها الطلاب معلّمًا مقيّدًا بنص الدرس المعتمد، ويُرفض بلطف أي سؤال خارج الدرس. FastAPI وNext.js وAlembic والتحقق من JWT وتحديد معدل الطلبات ونحو 80 اختبارًا للـ backend. بُنيت بنهج المواصفات أولًا (Spec Kit) ونفّذها وكلاء برمجة وفق مواصفاتي.</span></p>
+            <ul class="tags"><li>FastAPI</li><li>Next.js</li><li>SQLAlchemy</li><li>Docker</li><li>pytest</li></ul>
+            <a class="more" href="https://github.com/omarelnabawi/EDU_SAAS" target="_blank" rel="noopener">GitHub ↗</a>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><h3><span lang="en">Personal Assistant Agent</span><span lang="ar">وكيل المساعد الشخصي</span></h3><span class="chip wip"><span lang="en">In progress</span><span lang="ar">قيد التنفيذ</span></span></div>
+            <p><span lang="en">A LangChain assistant with a resilient model router: three Groq models in turn, then Gemini. Typed settings and a bilingual structured-JSON prompt. Next: memory, LangGraph, tools, voice.</span><span lang="ar">مساعد LangChain مع router مرن للموديلات: ثلاثة من Groq بالتتابع ثم Gemini. إعدادات محددة الأنواع وprompt ثنائي اللغة بمخرجات JSON. التالي: الذاكرة وLangGraph والأدوات والصوت.</span></p>
+            <ul class="tags"><li>LangChain</li><li>Groq</li><li>Gemini</li><li>Pydantic</li></ul>
+            <a class="more" href="https://github.com/omarelnabawi/Personal_assistant-" target="_blank" rel="noopener">GitHub ↗</a>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><h3>Mini RAG</h3><span class="chip wip"><span lang="en">In progress</span><span lang="ar">قيد التنفيذ</span></span></div>
+            <p><span lang="en">The ingestion half of a RAG backend: validated uploads, LangChain chunking, Pydantic models and async MongoDB behind FastAPI. Retrieval and generation are next.</span><span lang="ar">نصف الإدخال في backend خاص بنظام RAG: رفع ملفات مع التحقق، وتقطيع بـ LangChain، ونماذج Pydantic، وMongoDB غير متزامن خلف FastAPI. الاسترجاع والتوليد هما التالي.</span></p>
+            <ul class="tags"><li>FastAPI</li><li>LangChain</li><li>MongoDB</li><li>Docker</li></ul>
+            <a class="more" href="https://github.com/omarelnabawi/MINI-RAG" target="_blank" rel="noopener">GitHub ↗</a>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><h3>EXPERTECH FM</h3><span class="chip"><span lang="en">Private · in development</span><span lang="ar">خاص · قيد التطوير</span></span></div>
+            <p><span lang="en">An operations platform for a facility-management company: automatic monthly maintenance scheduling, work orders against contracts, invoicing, per-site profit and a management dashboard. Next: RAG and an agent over the operational data. The code is private.</span><span lang="ar">منصة تشغيل لشركة إدارة مرافق: جدولة صيانة شهرية تلقائية، وأوامر عمل مقابل العقود، وفوترة، وربحية لكل موقع، ولوحة إدارة. التالي: RAG ووكيل فوق بيانات التشغيل. الكود خاص.</span></p>
+            <ul class="tags"><li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Docker</li></ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><h3><span lang="en">Chest X-ray Classification</span><span lang="ar">تصنيف أشعة الصدر</span></h3></div>
+            <p><span lang="en">Transfer learning with ResNet18 and EfficientNet-B0, class-weighted loss and a Streamlit front end. About 74% accuracy, a baseline rather than a clinical tool.</span><span lang="ar">تعلّم نقل مع ResNet18 وEfficientNet-B0، ودالة خسارة موزونة بالفئات، وواجهة Streamlit. دقة نحو 74%، أي خط أساس وليست أداة سريرية.</span></p>
+            <ul class="tags"><li>PyTorch</li><li>scikit-learn</li><li>TensorBoard</li><li>Streamlit</li></ul>
+            <a class="more" href="https://github.com/omarelnabawi/LungCancer_XRay" target="_blank" rel="noopener">GitHub ↗</a>
+          </article>
+
+          <article class="card wide">
+            <div class="card-top"><h3><span lang="en">Multi-Engine OCR Tool</span><span lang="ar">أداة مقارنة محركات OCR</span></h3></div>
+            <p><span lang="en">Compares Tesseract and EasyOCR on images and PDFs behind interchangeable wrappers, with a Streamlit app and Word export.</span><span lang="ar">تقارن Tesseract وEasyOCR على الصور وملفات PDF عبر واجهات قابلة للتبديل، مع تطبيق Streamlit وتصدير إلى Word.</span></p>
+            <ul class="tags"><li>Tesseract</li><li>EasyOCR</li><li>OpenCV</li><li>Streamlit</li></ul>
+            <a class="more" href="https://github.com/omarelnabawi/Text-detection-with-Python" target="_blank" rel="noopener">GitHub ↗</a>
+          </article>
+        </div>
+        <p class="earlier"><span lang="en">Earlier work:</span><span lang="ar">أعمال سابقة:</span> <a href="https://github.com/omarelnabawi/Face_Blurring" target="_blank" rel="noopener">Face Blurring &amp; Privacy Tool</a> (OpenCV, MediaPipe)</p>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="wrap">
+        <h2><span lang="en">Experience</span><span lang="ar">الخبرات</span></h2>
+        <ol class="timeline">
+          <li><div class="when"><span lang="en">Jul 2026 – Present</span><span lang="ar">يوليو 2026 – الآن</span></div>
+            <div><h3><span lang="en">Agentic AI and Generative AI System Developer Trainee</span><span lang="ar">متدرّب مطوّر أنظمة الذكاء الاصطناعي الوكيلي والتوليدي</span></h3><p class="org">Digital Egypt Pioneers Initiative (DEPI)</p>
+            <ul><li><span lang="en">Transformers and LLM architecture, LLM debugging and API integration, advanced prompting.</span><span lang="ar">معمارية Transformers وLLM، وتصحيح أخطاء LLM وتكامل الـ API، وتقنيات الـ prompting المتقدمة.</span></li>
+            <li><span lang="en">Hugging Face ecosystem, open-source LLMs and OpenCLAW for building and deploying AI solutions.</span><span lang="ar">منظومة Hugging Face وموديلات LLM مفتوحة المصدر وOpenCLAW لبناء حلول الذكاء الاصطناعي ونشرها.</span></li>
+            <li><span lang="en">RAG and memory systems, agentic AI fundamentals, multi-agent design; building towards an end-to-end capstone.</span><span lang="ar">أنظمة RAG والذاكرة، وأساسيات الذكاء الاصطناعي الوكيلي، وتصميم الأنظمة متعددة الوكلاء؛ مع العمل نحو مشروع تخرج متكامل.</span></li></ul></div></li>
+          <li><div class="when"><span lang="en">Jan – Mar 2026</span><span lang="ar">يناير – مارس 2026</span></div>
+            <div><h3><span lang="en">Machine Learning Trainee</span><span lang="ar">متدرّب تعلّم آلة</span></h3><p class="org">National Telecommunication Institute (NTI)</p>
+            <ul><li><span lang="en">Supervised and unsupervised learning: regression, SVM, KNN, Naïve Bayes, trees, forests, boosting, K-Means, GMM, PCA.</span><span lang="ar">التعلّم الخاضع وغير الخاضع للإشراف: الانحدار وSVM وKNN وNaïve Bayes والأشجار والغابات وboosting وK-Means وGMM وPCA.</span></li>
+            <li><span lang="en">Foundations of neural networks and model selection; the full ML workflow from preprocessing to evaluation.</span><span lang="ar">أساسيات الشبكات العصبية واختيار النموذج؛ ودورة تعلّم الآلة الكاملة من المعالجة المسبقة إلى التقييم.</span></li></ul></div></li>
+          <li><div class="when"><span lang="en">Jul – Aug 2025</span><span lang="ar">يوليو – أغسطس 2025</span></div>
+            <div><h3><span lang="en">Big Data Trainee</span><span lang="ar">متدرّب بيانات ضخمة</span></h3><p class="org">Huawei x NTI</p>
+            <ul><li><span lang="en">HDFS, MapReduce and Apache Spark concepts; introductory NoSQL (MongoDB), stream vs. batch processing and ETL.</span><span lang="ar">مفاهيم HDFS وMapReduce وApache Spark؛ ومقدمة في NoSQL (MongoDB) والمعالجة المتدفقة مقابل الدفعية وعمليات ETL.</span></li></ul></div></li>
+          <li><div class="when"><span lang="en">Jul – Aug 2024</span><span lang="ar">يوليو – أغسطس 2024</span></div>
+            <div><h3><span lang="en">Machine Learning Trainee</span><span lang="ar">متدرّب تعلّم آلة</span></h3><p class="org">BHARAT</p>
+            <ul><li><span lang="en">Compared classification and regression models with scikit-learn and ranked them by accuracy and generalization.</span><span lang="ar">قارنت نماذج التصنيف والانحدار باستخدام scikit-learn ورتّبتها حسب الدقة والتعميم.</span></li>
+            <li><span lang="en">Defined validation strategies (cross-validation, hold-out) across 8+ project teams to keep evaluation reproducible and prevent data leakage.</span><span lang="ar">حدّدت استراتيجيات التحقق (cross-validation وhold-out) عبر أكثر من 8 فرق لضمان تقييم قابل للتكرار ومنع تسرّب البيانات.</span></li>
+            <li><span lang="en">Data validation, cleaning and feature engineering on large structured datasets.</span><span lang="ar">التحقق من جودة البيانات وتنظيفها وهندسة الخصائص على مجموعات بيانات كبيرة.</span></li></ul></div></li>
+          <li><div class="when"><span lang="en">Jun – Aug 2024</span><span lang="ar">يونيو – أغسطس 2024</span></div>
+            <div><h3><span lang="en">AI Trainee</span><span lang="ar">متدرّب ذكاء اصطناعي</span></h3><p class="org">CODSOFT</p>
+            <ul><li><span lang="en">Sourced public datasets for 3+ ML projects and defined preprocessing and feature engineering for each.</span><span lang="ar">جمعت مجموعات بيانات عامة لأكثر من 3 مشاريع تعلّم آلة وحدّدت المعالجة المسبقة وهندسة الخصائص لكل منها.</span></li>
+            <li><span lang="en">Deployed interactive Streamlit apps for real-time inference; tuned models with grid search and cross-validation (TensorFlow, scikit-learn).</span><span lang="ar">نشرت تطبيقات Streamlit تفاعلية للاستدلال الفوري؛ وضبطت النماذج بـ grid search وcross-validation (TensorFlow وscikit-learn).</span></li></ul></div></li>
+          <li><div class="when"><span lang="en">Jun – Aug 2024</span><span lang="ar">يونيو – أغسطس 2024</span></div>
+            <div><h3><span lang="en">Data Analysis Trainee</span><span lang="ar">متدرّب تحليل بيانات</span></h3><p class="org">National Telecommunication Institute (NTI)</p>
+            <ul><li><span lang="en">Explored large datasets to find distribution shifts and anomalies; built KPI dashboards with Matplotlib, Seaborn and Excel.</span><span lang="ar">استكشفت مجموعات بيانات كبيرة لاكتشاف انحرافات التوزيع والشذوذ؛ وبنيت لوحات مؤشرات بـ Matplotlib وSeaborn وExcel.</span></li>
+            <li><span lang="en">Cleaned and analysed big data with Python, SQL and Pandas into model-ready formats.</span><span lang="ar">نظّفت وحلّلت بيانات ضخمة بـ Python وSQL وPandas إلى صيغ جاهزة للنماذج.</span></li></ul></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="wrap">
+        <h2><span lang="en">Skills</span><span lang="ar">المهارات</span></h2>
+        <dl class="skills">
+          <div><dt><span lang="en">LLM &amp; Agentic AI</span><span lang="ar">LLM والذكاء الوكيلي</span></dt><dd>LangChain · LangGraph · LLM APIs (Groq, Gemini) · Hugging Face · Pydantic · RAG · Prompt Engineering · Tool Calling · MCP</dd></div>
+          <div><dt><span lang="en">Retrieval</span><span lang="ar">الاسترجاع</span></dt><dd>FAISS · BM25 · Hybrid retrieval (RRF) · Multilingual embeddings</dd></div>
+          <div><dt><span lang="en">ML / AI &amp; MLOps</span><span lang="ar">تعلّم الآلة / MLOps</span></dt><dd>PyTorch · TensorFlow · scikit-learn · NLTK · OpenCV · MLflow · Streamlit</dd></div>
+          <div><dt><span lang="en">Backend &amp; DevOps</span><span lang="ar">Backend وDevOps</span></dt><dd>FastAPI · REST · SSE streaming · SQLAlchemy · Alembic · Docker &amp; Compose · pytest</dd></div>
+          <div><dt><span lang="en">Programming &amp; Tools</span><span lang="ar">البرمجة والأدوات</span></dt><dd>Python · SQL · Shell · Git/GitHub · Jupyter · VS Code · WSL2</dd></div>
+          <div><dt><span lang="en">Data &amp; Visualization</span><span lang="ar">البيانات والتصوير</span></dt><dd>NumPy · Pandas · Matplotlib · Seaborn · MongoDB · Power BI</dd></div>
+          <div><dt><span lang="en">Observability</span><span lang="ar">المراقبة</span></dt><dd>LangSmith · LangFuse</dd></div>
+          <div><dt><span lang="en">Voice &amp; Audio</span><span lang="ar">الصوت</span></dt><dd>sounddevice · soundfile · TTS</dd></div>
+          <div><dt><span lang="en">AI-assisted development</span><span lang="ar">التطوير بمساعدة الذكاء الاصطناعي</span></dt><dd>Spec-driven development (Spec Kit) · Claude Code · OpenCode</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="wrap">
+        <h2><span lang="en">Education &amp; certifications</span><span lang="ar">التعليم والشهادات</span></h2>
+        <div class="edu">
+          <div>
+            <h3><span lang="en">B.Sc. in Electronics &amp; Communication Engineering</span><span lang="ar">بكالوريوس هندسة الإلكترونيات والاتصالات</span></h3>
+            <p class="org"><span lang="en">6 October University, Giza, Egypt</span><span lang="ar">جامعة 6 أكتوبر، الجيزة، مصر</span></p>
+            <p class="when-line"><span lang="en">Sep 2018 – Sep 2023</span><span lang="ar">سبتمبر 2018 – سبتمبر 2023</span></p>
+            <h3 class="gap"><span lang="en">Languages</span><span lang="ar">اللغات</span></h3>
+            <p><span lang="en">Arabic (native) · English (intermediate, B1 upper) · German (beginner, A2)</span><span lang="ar">العربية (لغة أم) · الإنجليزية (متوسط، B1 Upper) · الألمانية (مبتدئ، A2)</span></p>
           </div>
-          <div class="avatar-status"><span class="pulse"></span><span class="avatar-status-text">Online</span></div>
+          <div class="certs">
+            <details open><summary>Python</summary><ul><li>Python Data Fundamentals — DataCamp</li><li>Python Data Associate — DataCamp</li><li>Python Programming Master — ElectroPi &amp; Giza Systems</li></ul></details>
+            <details><summary>MLOps &amp; Deployment</summary><ul><li>Introduction to MLflow — DataCamp</li><li>MLOps Deployment and Life Cycling — DataCamp</li><li>MLOps Concepts — DataCamp</li><li>Introduction to Shell — DataCamp</li><li>ETL and ELT in Python — DataCamp</li></ul></details>
+            <details><summary>AI &amp; Deep Learning</summary><ul><li>Intro to Deep Learning — Kaggle</li><li>Artificial Neural Networks — ElectroPi &amp; Giza Systems</li><li>New Era of Artificial Intelligence — ElectroPi &amp; Giza Systems</li></ul></details>
+            <details><summary>Machine Learning &amp; Vision</summary><ul><li>Supervised Learning with scikit-learn — DataCamp</li><li>Computer Vision Foundation — ElectroPi &amp; Giza Systems</li><li>Supervised Learning Foundation — ElectroPi &amp; Giza Systems</li><li>Unsupervised Learning Foundation — ElectroPi &amp; Giza Systems</li><li>Intro to Machine Learning — Kaggle</li></ul></details>
+            <details><summary>Data Science &amp; Big Data</summary><ul><li>Exploratory Data Analysis — ElectroPi &amp; Giza Systems</li><li>Pandas — Kaggle</li><li>Big Data Fundamentals — Huawei &amp; NTI</li></ul></details>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="eyebrow">01 / About</span>
-        <h2>From raw data to reliable AI</h2>
-      </div>
-      <div class="about-content">
-        <div class="about-text fade-in">
-          <p>I'm an AI Engineer with hands-on experience across Machine Learning, Generative AI and Computer Vision. I build AI systems from data preparation and model development through deployment and evaluation.</p>
-          <p>I work with Python, SQL, TensorFlow, PyTorch, scikit-learn, LangChain and LangGraph, and I've developed RAG systems, AI agents and production-oriented ML applications. I'm at my best analysing data, diagnosing model issues and turning AI capabilities into practical, reliable solutions.</p>
-        </div>
-        <div class="about-stats fade-in">
-          <div class="stat-card"><div class="number">5</div><div class="label">Training programs</div></div>
-          <div class="stat-card"><div class="number">5</div><div class="label">Featured projects</div></div>
-          <div class="stat-card"><div class="number">19</div><div class="label">Certifications</div></div>
-          <div class="stat-card"><div class="number">3</div><div class="label">Languages</div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="eyebrow">02 / Projects</span>
-        <h2>What I'm building</h2>
-        <p>Agents, retrieval systems and applied ML &mdash; the most recent work first.</p>
-      </div>
-
-      <div class="projects-grid">
-
-        <article class="project-card project-lg fade-in">
-          <div class="project-head">
-            <span class="project-icon"><i class="fas fa-robot"></i></span>
-            <span class="status status-wip">In progress</span>
-          </div>
-          <h3>Personal Assistant AI Agent</h3>
-          <p>A resilient LangChain assistant with a multi-provider model router: it tries three Groq models in turn and falls back to Google Gemini when providers rate-limit or fail. Typed settings (Pydantic) and a bilingual Arabic/English system prompt that returns structured JSON.</p>
-          <p>In progress: conversation memory, LangGraph orchestration, tool calling and voice interaction.</p>
-          <div class="project-tags"><span>Python</span><span>LangChain</span><span>Groq</span><span>Gemini</span><span>Pydantic</span><span>LangGraph (next)</span></div>
-          <a href="https://github.com/omarelnabawi/Personal_assistant-" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
-        </article>
-
-        <article class="project-card project-lg fade-in">
-          <div class="project-head">
-            <span class="project-icon"><i class="fas fa-file-lines"></i></span>
-            <span class="status status-wip">In progress</span>
-          </div>
-          <h3>Mini RAG System</h3>
-          <p>The ingestion half of a RAG backend: validated file upload, text chunking with LangChain, Pydantic data models and asynchronous MongoDB storage behind FastAPI. Retrieval and generation are next.</p>
-          <div class="project-tags"><span>Python</span><span>FastAPI</span><span>LangChain</span><span>MongoDB</span><span>Docker</span></div>
-          <a href="https://github.com/omarelnabawi/MINI-RAG" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
-        </article>
-
-        <article class="project-card fade-in">
-          <div class="project-head">
-            <span class="project-icon"><i class="fas fa-graduation-cap"></i></span>
-            <span class="status status-wip">In progress</span>
-          </div>
-          <h3>EDU_SAAS &middot; Arabic AI tutor</h3>
-          <p>An Arabic-first learning platform where students chat with a tutor restricted to the approved lesson text. FastAPI + Next.js, Alembic migrations, ~80 tests, built spec-first with Spec Kit.</p>
-          <div class="project-tags"><span>FastAPI</span><span>Next.js</span><span>SQLAlchemy</span><span>Docker</span><span>Supabase</span></div>
-          <a href="https://github.com/omarelnabawi/EDU_SAAS" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
-        </article>
-
-        <article class="project-card project-lg fade-in">
-          <div class="project-head">
-            <span class="project-icon"><i class="fas fa-screwdriver-wrench"></i></span>
-            <span class="status status-wip">Private &middot; in development</span>
-          </div>
-          <h3>EXPERTECH FM &middot; Operations platform</h3>
-          <p>An operations system for a facility-management company: automatic monthly maintenance scheduling by trade, work orders counted against each contract, invoicing and per-site profit &amp; loss, and a management dashboard.</p>
-          <p>Next: an AI agent with RAG over pgvector so managers can ask questions about sites, contracts and costs. Code is private; details are in the PDF.</p>
-          <div class="project-tags"><span>FastAPI</span><span>React</span><span>PostgreSQL</span><span>pgvector</span><span>Docker</span></div>
-        </article>
-
-        <article class="project-card fade-in">
-          <div class="project-head">
-            <span class="project-icon"><i class="fas fa-magnifying-glass"></i></span>
-            <span class="status">Completed</span>
-          </div>
-          <h3>Multi-Engine OCR Comparison Tool</h3>
-          <p>Benchmarks Tesseract and EasyOCR across image and PDF inputs using modular model wrappers, with a Streamlit app for real-time text extraction and Word export.</p>
-          <div class="project-tags"><span>Python</span><span>Tesseract</span><span>EasyOCR</span><span>OpenCV</span><span>Streamlit</span></div>
-          <a href="https://github.com/omarelnabawi/Text-detection-with-Python" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
-        </article>
-
-      </div>
-
-      <div class="earlier fade-in">
-        <a class="project-link" href="assets/omar-experience.pdf" target="_blank" rel="noopener" style="margin:0 0 18px"><i class="fas fa-file-pdf"></i> Full write-up of every project, verified from GitHub (PDF)</a>
-        <h3>Earlier work</h3>
-        <ul>
-          <li><a href="https://github.com/omarelnabawi/Face_Blurring" target="_blank" rel="noopener">Face Blurring &amp; Privacy Tool</a><span>OpenCV &middot; MediaPipe</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="eyebrow">03 / Experience</span>
-        <h2>Training &amp; hands-on experience</h2>
-      </div>
-      <div class="timeline">
-
-        <div class="timeline-item fade-in">
-          <div class="timeline-date">Jul 2026 &ndash; Present</div>
-          <h3>Agentic AI and Generative AI System Developer Trainee</h3>
-          <div class="company">Digital Egypt Pioneers Initiative (DEPI)</div>
-          <ul>
-            <li>Studying Transformers &amp; LLM architecture, LLM debugging and API integration, and advanced prompting techniques</li>
-            <li>Exploring the Hugging Face ecosystem, open-source LLMs and OpenCLAW for building and deploying AI-driven solutions</li>
-            <li>Learning RAG and memory systems, Agentic AI fundamentals and multi-agent system design</li>
-            <li>Building AI applications with UI development, deployment and monitoring best practices</li>
-            <li>Working toward a Capstone Project applying Agentic AI and Generative AI end to end</li>
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="wrap">
+        <h2><span lang="en">Contact</span><span lang="ar">التواصل</span></h2>
+        <p class="intro"><span lang="en">Tap any option to open it in the matching app.</span><span lang="ar">اضغط على أي خيار لفتحه في التطبيق المناسب.</span></p>
+        <div class="contact-grid">
+          <ul class="reach">
+            <li><a href="tel:+201067949662"><span class="k"><span lang="en">Call</span><span lang="ar">اتصال</span></span><span class="v" dir="ltr">+20 106 794 9662</span></a></li>
+            <li><a href="mailto:omarelnabawi@gmail.com"><span class="k"><span lang="en">Email</span><span lang="ar">البريد</span></span><span class="v" dir="ltr">omarelnabawi@gmail.com</span></a></li>
+            <li><a href="https://www.linkedin.com/in/omarelnabawi/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v" dir="ltr">in/omarelnabawi</span></a></li>
+            <li><a href="https://github.com/omarelnabawi" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v" dir="ltr">omarelnabawi</span></a></li>
           </ul>
+          <form id="contact-form" data-to="omarelnabawi@gmail.com">
+            <label><span lang="en">Name</span><span lang="ar">الاسم</span><input name="name" required autocomplete="name"></label>
+            <label><span lang="en">Email</span><span lang="ar">البريد الإلكتروني</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+            <label><span lang="en">Subject</span><span lang="ar">الموضوع</span><input name="subject" required></label>
+            <label><span lang="en">Message</span><span lang="ar">الرسالة</span><textarea name="message" rows="4" required></textarea></label>
+            <button class="btn primary" type="submit"><span lang="en">Send message</span><span lang="ar">إرسال</span></button>
+            <p class="note"><span lang="en">Opens your email app with the message ready to send.</span><span lang="ar">يفتح تطبيق البريد لديك والرسالة جاهزة للإرسال.</span></p>
+          </form>
         </div>
-
-        <div class="timeline-item fade-in">
-          <div class="timeline-date">Jan 2026 &ndash; Mar 2026</div>
-          <h3>Machine Learning Trainee</h3>
-          <div class="company">National Telecommunication Institute (NTI)</div>
-          <ul>
-            <li>Intensive ML program covering supervised and unsupervised learning: Linear &amp; Logistic Regression, SVM, KNN, Na&iuml;ve Bayes, Decision Trees, Random Forests, Boosting, K-Means, GMM and PCA</li>
-            <li>Studied foundational Neural Networks and model selection best practices for real-world applications</li>
-            <li>Practised the full ML workflow, from preprocessing and feature engineering to evaluation and model selection</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item fade-in">
-          <div class="timeline-date">Jul 2025 &ndash; Aug 2025</div>
-          <h3>Big Data Trainee</h3>
-          <div class="company">Huawei x NTI</div>
-          <ul>
-            <li>Foundations of Big Data: distributed storage (HDFS), MapReduce and core Apache Spark concepts</li>
-            <li>Introductory NoSQL (MongoDB), stream vs. batch processing and ETL pipeline fundamentals</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item fade-in">
-          <div class="timeline-date">Jun 2024 &ndash; Aug 2024</div>
-          <h3>AI Trainee</h3>
-          <div class="company">CODSOFT</div>
-          <ul>
-            <li>Sourced and evaluated public datasets for 3+ ML projects (classification, recommendation, regression), defining preprocessing and feature engineering for each</li>
-            <li>Deployed interactive ML web apps with Streamlit for real-time model inference</li>
-            <li>Tuned models with grid search and cross-validation (TensorFlow, scikit-learn) and analysed errors to tackle under- and overfitting</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item fade-in">
-          <div class="timeline-date">Jun 2024 &ndash; Aug 2024</div>
-          <h3>Data Analysis Trainee</h3>
-          <div class="company">National Telecommunication Institute (NTI)</div>
-          <ul>
-            <li>Explored and visualised large real-world datasets to find distribution shifts and anomalies that could hurt model performance in deployment</li>
-            <li>Built interactive dashboards with Python (Matplotlib, Seaborn) and Excel for monitoring KPIs</li>
-            <li>Used Python, SQL and Pandas to clean and analyse big datasets into structured, model-ready formats with quality validation at each step</li>
-          </ul>
-        </div>
-
       </div>
-    </div>
+    </section>
+  </main>
+
+  <footer class="foot"><div class="wrap">
+    <span>© 2026 Omar El Nabawi</span>
+    <span><span lang="en">Content is checked against the public repositories.</span><span lang="ar">المحتوى مطابق للمستودعات العامة على GitHub.</span></span>
+  </div></footer>
+
+  <!-- CHAT WIDGET -->
+  <button class="chat-fab" id="chat-fab" type="button" aria-controls="chat" aria-expanded="false">
+    <span class="fab-face"><img src="assets/omar.webp" alt="" width="40" height="40"></span>
+    <span><span lang="en">Ask my AI</span><span lang="ar">اسأل مساعدي</span></span>
+  </button>
+  <section class="chat" id="chat" role="dialog" aria-label="AI assistant" hidden>
+    <header class="chat-head">
+      <span class="chat-face"><img id="chat-face-img" src="assets/omar.webp" alt=""></span>
+      <div><strong><span lang="en">Omar's AI assistant</span><span lang="ar">مساعد عمر الذكي</span></strong><small><span lang="en">An AI that answers from Omar's documents, not Omar himself.</span><span lang="ar">ذكاء اصطناعي يجيب من ملفات عمر، وليس عمر نفسه.</span></small></div>
+      <button type="button" class="chat-x" id="chat-close" aria-label="Close">×</button>
+    </header>
+    <div class="chat-log" id="chat-log" aria-live="polite"></div>
+    <div class="chat-chips" id="chat-chips"></div>
+    <form class="chat-form" id="chat-form" autocomplete="off">
+      <input id="chat-input" maxlength="500" placeholder="Ask about projects, skills, availability…" data-ph-en="Ask about projects, skills, availability…" data-ph-ar="اسأل عن المشاريع أو المهارات أو التوفّر…" aria-label="Your question">
+      <button class="btn primary" type="submit"><span lang="en">Send</span><span lang="ar">إرسال</span></button>
+    </form>
   </section>
 
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="eyebrow">04 / Skills</span>
-        <h2>Tools I work with</h2>
-      </div>
-      <div class="skills-grid">
-
-        <div class="skill-category skill-featured fade-in">
-          <h3><i class="fas fa-diagram-project"></i> LLM &amp; Agentic AI</h3>
-          <div class="skill-list">
-            <span class="skill-tag">LangChain</span>
-            <span class="skill-tag">LangGraph</span>
-            <span class="skill-tag">RAG</span>
-            <span class="skill-tag">Tool Calling</span>
-            <span class="skill-tag">LLM APIs</span>
-            <span class="skill-tag">Pydantic</span>
-            <span class="skill-tag">MCP</span>
-            <span class="skill-tag">FAISS</span>
-            <span class="skill-tag">LangSmith</span>
-          </div>
-        </div>
-
-        <div class="skill-category fade-in">
-          <h3><i class="fas fa-robot"></i> ML/AI &amp; MLOps</h3>
-          <div class="skill-list">
-            <span class="skill-tag">PyTorch</span>
-            <span class="skill-tag">TensorFlow</span>
-            <span class="skill-tag">scikit-learn</span>
-            <span class="skill-tag">NLTK</span>
-            <span class="skill-tag">OpenCV</span>
-            <span class="skill-tag">MLflow</span>
-            <span class="skill-tag">Streamlit</span>
-          </div>
-        </div>
-
-        <div class="skill-category fade-in">
-          <h3><i class="fas fa-code"></i> Programming &amp; Tools</h3>
-          <div class="skill-list">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">Shell</span>
-            <span class="skill-tag">Git / GitHub</span>
-            <span class="skill-tag">Jupyter</span>
-            <span class="skill-tag">VS Code</span>
-            <span class="skill-tag">WSL2</span>
-          </div>
-        </div>
-
-        <div class="skill-category fade-in">
-          <h3><i class="fas fa-chart-bar"></i> Data &amp; Visualization</h3>
-          <div class="skill-list">
-            <span class="skill-tag">NumPy</span>
-            <span class="skill-tag">Pandas</span>
-            <span class="skill-tag">Matplotlib</span>
-            <span class="skill-tag">Seaborn</span>
-            <span class="skill-tag">SQL</span>
-            <span class="skill-tag">MongoDB</span>
-          </div>
-        </div>
-
-        <div class="skill-category fade-in">
-          <h3><i class="fas fa-microphone-lines"></i> Voice &amp; Audio</h3>
-          <div class="skill-list">
-            <span class="skill-tag">sounddevice</span>
-            <span class="skill-tag">soundfile</span>
-            <span class="skill-tag">TTS</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- EDUCATION & CERTIFICATIONS -->
-  <section id="education">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="eyebrow">05 / Education</span>
-        <h2>Education &amp; certifications</h2>
-      </div>
-      <div class="education-grid">
-
-        <div class="fade-in">
-          <div class="education-block">
-            <h3>B.Sc. Electronics &amp; Communication Engineering</h3>
-            <div class="school">6 October University &mdash; Giza, Egypt</div>
-            <div class="date">Sep 2018 &ndash; Sep 2023</div>
-            <div class="grades">
-              <span class="grade-item">Graduation Project: Excellent</span>
-              <span class="grade-item">Cumulative: Good</span>
-            </div>
-          </div>
-
-          <div class="languages-grid">
-            <div class="language-card">
-              <h3>Arabic</h3>
-              <div class="level">Native</div>
-              <div class="language-bar"><div class="language-bar-fill" data-width="100%"></div></div>
-            </div>
-            <div class="language-card">
-              <h3>English</h3>
-              <div class="level">Intermediate (B1 Upper)</div>
-              <div class="language-bar"><div class="language-bar-fill" data-width="65%"></div></div>
-            </div>
-            <div class="language-card">
-              <h3>German</h3>
-              <div class="level">Beginner (A2)</div>
-              <div class="language-bar"><div class="language-bar-fill" data-width="30%"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="fade-in">
-          <div class="cert-group">
-            <h4><i class="fab fa-python"></i> Python</h4>
-            <ul>
-              <li>Python Data Fundamentals &mdash; DataCamp</li>
-              <li>Python Data Associate &mdash; DataCamp</li>
-              <li>Python Programming Master &mdash; ElectroPi &amp; Giza Systems</li>
-            </ul>
-          </div>
-          <div class="cert-group">
-            <h4><i class="fas fa-server"></i> MLOps &amp; Deployment</h4>
-            <ul>
-              <li>Introduction to MLflow &mdash; DataCamp</li>
-              <li>MLOps Deployment and Life Cycling &mdash; DataCamp</li>
-              <li>MLOps Concepts &mdash; DataCamp</li>
-              <li>Introduction to Shell &mdash; DataCamp</li>
-              <li>ETL and ELT in Python &mdash; DataCamp</li>
-            </ul>
-          </div>
-          <div class="cert-group">
-            <h4><i class="fas fa-brain"></i> AI &amp; Deep Learning</h4>
-            <ul>
-              <li>Intro to Deep Learning &mdash; Kaggle</li>
-              <li>Artificial Neural Networks &mdash; ElectroPi &amp; Giza Systems</li>
-              <li>New Era of Artificial Intelligence &mdash; ElectroPi &amp; Giza Systems</li>
-            </ul>
-          </div>
-          <div class="cert-group">
-            <h4><i class="fas fa-eye"></i> Machine Learning &amp; Vision</h4>
-            <ul>
-              <li>Supervised Learning with scikit-learn &mdash; DataCamp</li>
-              <li>Computer Vision Foundation &mdash; ElectroPi &amp; Giza Systems</li>
-              <li>Supervised Learning Foundation &mdash; ElectroPi &amp; Giza Systems</li>
-              <li>Unsupervised Learning Foundation &mdash; ElectroPi &amp; Giza Systems</li>
-              <li>Intro to Machine Learning &mdash; Kaggle</li>
-            </ul>
-          </div>
-          <div class="cert-group">
-            <h4><i class="fas fa-database"></i> Data Science &amp; Big Data</h4>
-            <ul>
-              <li>Exploratory Data Analysis &mdash; ElectroPi &amp; Giza Systems</li>
-              <li>Pandas &mdash; Kaggle</li>
-              <li>Big Data Fundamentals &mdash; Huawei &amp; NTI</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="eyebrow">06 / Contact</span>
-        <h2>Let's build something</h2>
-        <p>Open to full-time roles, part-time work and freelance projects.</p>
-      </div>
-      <div class="contact-content">
-
-        <div class="contact-info fade-in">
-          <div class="contact-item">
-            <div class="icon"><i class="fas fa-envelope"></i></div>
-            <div class="details">
-              <div class="label">Email</div>
-              <a class="value" href="mailto:omarelnabawi@gmail.com">omarelnabawi@gmail.com</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="icon"><i class="fas fa-phone"></i></div>
-            <div class="details">
-              <div class="label">Phone</div>
-              <a class="value" href="tel:+201067949662">+20 106 794 9662</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="icon"><i class="fas fa-location-dot"></i></div>
-            <div class="details">
-              <div class="label">Location</div>
-              <div class="value">Menofia, Egypt</div>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="icon"><i class="fab fa-linkedin-in"></i></div>
-            <div class="details">
-              <div class="label">LinkedIn</div>
-              <a class="value" href="https://linkedin.com/in/omarelnabawi" target="_blank" rel="noopener">linkedin.com/in/omarelnabawi</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="icon"><i class="fab fa-github"></i></div>
-            <div class="details">
-              <div class="label">GitHub</div>
-              <a class="value" href="https://github.com/omarelnabawi" target="_blank" rel="noopener">github.com/omarelnabawi</a>
-            </div>
-          </div>
-        </div>
-
-        <form class="contact-form fade-in" id="contact-form" data-to="omarelnabawi@gmail.com">
-          <div class="form-group">
-            <label for="cf-name">Name</label>
-            <input type="text" id="cf-name" name="name" required autocomplete="name">
-          </div>
-          <div class="form-group">
-            <label for="cf-email">Email</label>
-            <input type="email" id="cf-email" name="email" required autocomplete="email">
-          </div>
-          <div class="form-group">
-            <label for="cf-subject">Subject</label>
-            <input type="text" id="cf-subject" name="subject" required>
-          </div>
-          <div class="form-group">
-            <label for="cf-message">Message</label>
-            <textarea id="cf-message" name="message" rows="5" required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send message</button>
-          <p class="form-note">Opens your email app with the message pre-filled.</p>
-        </form>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <p>&copy; 2026 Omar El Nabawi</p>
-        <div class="footer-social">
-          <a href="https://linkedin.com/in/omarelnabawi" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="https://github.com/omarelnabawi" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="mailto:omarelnabawi@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
+  <script src="config.js"></script>
   <script src="script.js"></script>
-  <script src="avatar.js"></script>
+  <script src="expressions.js"></script>
+  <script src="chat.js"></script>
 </body>
 </html>

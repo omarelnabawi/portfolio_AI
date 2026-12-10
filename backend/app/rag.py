@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from collections.abc import AsyncIterator
 
 from app.config import Settings
@@ -11,6 +12,23 @@ from app.prompt import REFUSAL_AR, REFUSAL_EN, REWRITE_SYSTEM, build_messages
 from app.textnorm import arabic_ratio
 
 log = logging.getLogger("rag")
+
+
+_GREETING = re.compile(r"\b(hi|hello|hey|thanks?|thank you)\b|^(مرحبا|اهلا|أهلا|السلام|شكرا|شكراً)", re.I)
+_HONEST = re.compile(r"not (built|in production)|in progress|planned|not yet|لسه|قيد|لم يتم", re.I)
+
+
+def pick_emotion(question: str, answer: str, refused: bool) -> str:
+    """Rule-based expression tag for the avatar (no extra LLM call)."""
+    if refused or re.search(r"don't have (that|information)|معنديش|ليست عندي", answer, re.I):
+        return "apologetic"
+    if _GREETING.search(question.strip()):
+        return "smile"
+    if _HONEST.search(answer):
+        return "serious"
+    if re.search(r"tests?|built|حاصل|اختبار", answer, re.I):
+        return "confident"
+    return "smile"
 
 
 def clean_history(history: list[dict], limit: int) -> list[dict]:
@@ -49,7 +67,7 @@ class RagService:
         if hits and self.s.min_dense_score > 0 and max(h.dense for h in hits) < self.s.min_dense_score:
             yield {"event": "sources", "data": []}
             yield {"event": "token", "data": {"text": REFUSAL_AR if arabic else REFUSAL_EN}}
-            yield {"event": "done", "data": {"refused": True}}
+            yield {"event": "done", "data": {"refused": True, "emotion": "apologetic"}}
             return
 
         seen, sources = set(), []
@@ -60,8 +78,10 @@ class RagService:
         yield {"event": "sources", "data": sources}
 
         messages = build_messages(self.s.persona, hits, clean_history(history, self.s.max_history_messages), question)
+        answer = ""
         try:
             async for piece in self.llm.stream(messages):
+                answer += piece
                 yield {"event": "token", "data": {"text": piece}}
         except LLMNotConfigured:
             yield {"event": "error", "data": {"code": "llm_not_configured",
@@ -71,4 +91,4 @@ class RagService:
             yield {"event": "error", "data": {"code": "llm_unavailable",
                                               "message": "The assistant is temporarily unavailable. Please try again."}}
             return
-        yield {"event": "done", "data": {"refused": False}}
+        yield {"event": "done", "data": {"refused": False, "emotion": pick_emotion(question, answer, False)}}

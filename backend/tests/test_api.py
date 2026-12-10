@@ -100,3 +100,16 @@ def test_min_dense_refusal(settings, index):
     with client(settings, index, min_dense_score=0.99) as c:
         evs = events(c.post("/chat", json={"message": "What is the capital of France?"}))
     assert evs[-1][1]["refused"] is True
+
+
+def test_done_event_carries_emotion(settings, index):
+    with client(settings, index) as c:
+        evs = events(c.post("/chat", json={"message": "What is MINI-RAG?"}))
+    assert evs[-1][1]["emotion"] in {"smile", "serious", "confident", "apologetic"}
+
+
+def test_pick_emotion_rules():
+    from app.rag import pick_emotion
+    assert pick_emotion("hi", "Hello!", False) == "smile"
+    assert pick_emotion("x", "anything", True) == "apologetic"
+    assert pick_emotion("LangGraph?", "Not in production yet; it is in progress.", False) == "serious"
