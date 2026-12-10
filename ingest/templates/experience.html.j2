@@ -17,6 +17,7 @@
     <span>{{ cv.phone }}</span>
     <a href="{{ cv.links.linkedin }}">{{ cv.links.linkedin | replace('https://', '') }}</a>
     <a href="{{ cv.links.github }}">{{ cv.links.github | replace('https://', '') }}</a>
+    <a href="{{ cv.links.portfolio }}">{{ cv.links.portfolio | replace('https://', '') | trim('/') }}</a>
   </div>
   <p class="summary">{{ cv.summary }}</p>
   <div class="provenance">
