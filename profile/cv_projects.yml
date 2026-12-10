@@ -1,0 +1,54 @@
+# Resume-length project entries for assets/omar-cv.pdf. Every claim is checked against the repository
+# (see profile/projects/*.md for the verified detail). Edit here, then: python ingest/build_cv.py
+projects:
+  - title: AI Portfolio Assistant (RAG)
+    stack: Python, FastAPI, FAISS, BM25, Groq, Gemini
+    status: Backend built · chat UI in progress
+    link: https://github.com/omarelnabawi/portfolio_AI
+    bullets:
+      - "Built a grounded RAG backend that answers questions about my profile in Arabic and English, using hybrid retrieval (BM25 + FAISS dense search, reciprocal-rank fusion), multilingual embeddings, query rewriting and streamed (SSE) answers."
+      - "Added Groq-to-Gemini model fallback, rate limiting, a 30-question evaluation set, 22 automated tests and a Dockerfile for deployment."
+  - title: EDU_SAAS - Arabic Lesson-Grounded AI Tutor
+    stack: FastAPI, SQLAlchemy, Alembic, Next.js, Docker, pytest
+    status: Demo-ready MVP
+    link: https://github.com/omarelnabawi/EDU_SAAS
+    bullets:
+      - "Directed the spec-driven development (Spec Kit) of an Arabic-first tutor that answers only from approved lesson text and politely declines off-topic questions; implemented by AI coding agents (OpenCode, Claude Code) under my specifications, with about 80 backend tests as the acceptance gate."
+      - "Includes a tutor-provider abstraction with retries and backoff, persisted conversation memory with rolling summaries, grounding labels on every reply, JWT verification and rate limiting."
+  - title: Personal Assistant AI Agent
+    stack: Python, LangChain, Groq, Gemini, Pydantic
+    status: In progress
+    link: https://github.com/omarelnabawi/Personal_assistant-
+    bullets:
+      - "Built a resilient multi-provider LLM router (three Groq models in order, then Gemini) with typed settings and a configurable bilingual system prompt. In progress: conversation memory, LangGraph orchestration, tool calling and voice."
+  - title: Mini RAG System
+    stack: Python, FastAPI, LangChain, MongoDB, Docker
+    status: In progress
+    link: https://github.com/omarelnabawi/MINI-RAG
+    bullets:
+      - "Built the ingestion half of a RAG backend: validated file-upload API, loader-based processing with LangChain text chunking, and async MongoDB (Motor) storage with Pydantic models. In progress: embeddings, vector store and retrieval."
+  - title: EXPERTECH FM - Facility-Management Platform
+    stack: FastAPI, PostgreSQL, React, Docker
+    status: Private · in development
+    link: ""
+    bullets:
+      - "Full-stack platform that schedules preventive maintenance within contract windows, tracks work orders against contracts, and reports finance and performance on a management dashboard. Next phase: RAG and an AI agent over the operational data. Code is private (client data)."
+  - title: Chest X-ray Classification
+    stack: PyTorch, torchvision, scikit-learn, TensorBoard, Streamlit
+    status: ""
+    link: https://github.com/omarelnabawi/LungCancer_XRay
+    bullets:
+      - "Compared transfer-learning models (ResNet18, EfficientNet-B0) on NIH ChestX-ray and a Kaggle pneumonia dataset with class-weighted loss and LR scheduling; about 74% accuracy as a baseline, with a Streamlit front end."
+  - title: Multi-Engine OCR Comparison Tool
+    stack: Python, Tesseract, EasyOCR, OpenCV, Streamlit
+    status: ""
+    link: https://github.com/omarelnabawi/Text-detection-with-Python
+    bullets:
+      - "Compared Tesseract and EasyOCR on images and PDFs behind interchangeable model wrappers, with a Streamlit app for real-time text extraction and Word export."
+  - title: Face Blurring & Privacy Tool
+    stack: Python, OpenCV, MediaPipe, Streamlit
+    status: ""
+    link: https://github.com/omarelnabawi/Face_Blurring
+    bullets:
+      - "Real-time face anonymization for images, video and live webcam, using MediaPipe detection and an IOU tracker to keep chosen faces blurred across frames, as a Streamlit app."
+certifications_link: https://drive.google.com/drive/folders/1Z1ZU0RBO5euoti75pnazGXxCnq7rW1iE?usp=sharing
