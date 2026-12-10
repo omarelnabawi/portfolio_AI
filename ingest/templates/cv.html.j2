@@ -56,6 +56,14 @@ li { margin: 0 0 1.5px; padding-left: 2px; }
 </div>
 {% endfor %}
 
+<h2>Education</h2>
+{% for e in cv.education %}
+<div class="item">
+  <div class="row"><span><b>{{ e.degree }}</b> | <span class="org">{{ e.school }}</span></span><span class="when">{{ e.period }}</span></div>
+  {% if e.notes %}<ul>{% for n in e.notes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+</div>
+{% endfor %}
+
 <h2>Certifications</h2>
 <div class="certs">
   <p><b>Certifications at (<a href="{{ cert_link }}">LINK</a>):</b></p>
