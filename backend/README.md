@@ -35,3 +35,13 @@ not verifiable in the build sandbox. Run the eval above once and set `MIN_DENSE_
 ```bash
 docker build -f backend/Dockerfile -t omar-rag .
 ```
+
+## Deploy on Render (free plan)
+1. Push this repo to GitHub with `render.yaml` on the branch Render will track.
+2. Render dashboard → New → **Blueprint** → select the repo → Apply. Fill `GROQ_API_KEY` and `GOOGLE_API_KEY`.
+3. Wait for the build (it downloads the embedding model once), then open `https://<service>.onrender.com/health`.
+4. Put that URL in `config.js` (`chatApi`) in the repo root and publish the site.
+
+Free-plan limits: the service sleeps after ~15 minutes idle (first reply then takes about a minute), and RAM is 512 MB.
+If the service is killed for memory, set `EMBEDDER=hashing` to boot (much weaker Arabic retrieval) or move to a paid instance.
+Hugging Face Docker Spaces need a PRO subscription, so `backend/hf-space/` is only a template for that case.
