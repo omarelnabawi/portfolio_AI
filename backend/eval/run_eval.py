@@ -9,7 +9,7 @@ import yaml
 
 from app.chunking import build_chunks
 from app.config import get_settings
-from app.embeddings import make_embedder
+from app.embeddings import embedder_from_settings
 from app.index import HybridIndex
 
 
@@ -20,7 +20,7 @@ def main() -> None:
     args = ap.parse_args()
 
     s = get_settings()
-    index = HybridIndex.build(build_chunks(s.profile_dir), make_embedder(s.embedder, s.embedding_model))
+    index = HybridIndex.build(build_chunks(s.profile_dir), embedder_from_settings(s))
     questions = yaml.safe_load((Path(__file__).parent / "questions.yml").read_text(encoding="utf-8"))
 
     stats = {"en": [0, 0], "ar": [0, 0]}

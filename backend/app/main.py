@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 
 from app.chunking import build_chunks
 from app.config import Settings, get_settings
-from app.embeddings import make_embedder
+from app.embeddings import embedder_from_settings
 from app.index import HybridIndex
 from app.llm import LLMRouter
 from app.rag import RagService
@@ -34,7 +34,7 @@ class ChatRequest(BaseModel):
 
 
 def load_index(settings: Settings) -> HybridIndex:
-    embedder = make_embedder(settings.embedder, settings.embedding_model)
+    embedder = embedder_from_settings(settings)
     index = HybridIndex.load(settings.index_dir, embedder)
     if index is None:
         log.info("building index from %s", settings.profile_dir)

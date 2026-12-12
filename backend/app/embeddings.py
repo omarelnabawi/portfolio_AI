@@ -1,4 +1,4 @@
-"""Embedders. `fastembed` is the real multilingual model; `hashing` is an offline stand-in for tests."""
+"""Embedders. `fastembed` = local multilingual model; `gemini` = Gemini API (tiny footprint); `hashing` = offline test stand-in."""
 from __future__ import annotations
 
 import hashlib
@@ -52,9 +52,46 @@ class FastEmbedEmbedder:
         return _normalise(np.array(list(self._model.embed(texts)), dtype="float32"))
 
 
-def make_embedder(kind: str, model_name: str) -> Embedder:
+class GeminiEmbedder:
+    """Multilingual embeddings from the Gemini API: no local model, so the backend stays tiny (fits 512 MB / serverless)."""
+
+    URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:batchEmbedContents"
+
+    def __init__(self, api_key: str, model: str = "gemini-embedding-001", dim: int = 768, client=None):
+        if not api_key:
+            raise RuntimeError("EMBEDDER=gemini needs GOOGLE_API_KEY")
+        import httpx
+
+        self.name, self.dim, self._model, self._key = f"gemini:{model}:{dim}", dim, model, api_key
+        self._client = client or httpx.Client(timeout=30)
+
+    def _call(self, texts: list[str], task: str) -> np.ndarray:
+        rows: list[list[float]] = []
+        for i in range(0, len(texts), 100):  # API limit: 100 texts per batch
+            batch = texts[i:i + 100]
+            body = {"requests": [{"model": f"models/{self._model}", "content": {"parts": [{"text": t}]},
+                                  "taskType": task, "outputDimensionality": self.dim} for t in batch]}
+            r = self._client.post(self.URL.format(model=self._model), json=body, headers={"x-goog-api-key": self._key})
+            r.raise_for_status()
+            rows += [e["values"] for e in r.json()["embeddings"]]
+        return _normalise(np.array(rows, dtype="float32"))
+
+    def embed(self, texts: list[str]) -> np.ndarray:  # documents
+        return self._call(texts, "RETRIEVAL_DOCUMENT")
+
+    def embed_query(self, texts: list[str]) -> np.ndarray:
+        return self._call(texts, "RETRIEVAL_QUERY")
+
+
+def make_embedder(kind: str, model_name: str, google_api_key: str = "") -> Embedder:
     if kind == "hashing":
         return HashingEmbedder()
     if kind == "fastembed":
         return FastEmbedEmbedder(model_name)
+    if kind == "gemini":
+        return GeminiEmbedder(google_api_key)
     raise ValueError(f"unknown embedder: {kind}")
+
+
+def embedder_from_settings(s) -> Embedder:
+    return make_embedder(s.embedder, s.embedding_model, s.google_api_key)

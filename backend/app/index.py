@@ -83,7 +83,7 @@ class HybridIndex:
     def search(self, queries: list[str], k: int = 6) -> list[Hit]:
         """`queries` = the user's question plus, optionally, an English rewrite of it."""
         n = len(self.chunks)
-        qv = self.embedder.embed(queries)
+        qv = getattr(self.embedder, "embed_query", self.embedder.embed)(queries)
         sims, ids = self.faiss.search(qv, n)
         dense = np.full(n, -1.0, dtype="float32")
         for row_s, row_i in zip(sims, ids):

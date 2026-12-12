@@ -45,3 +45,14 @@ docker build -f backend/Dockerfile -t omar-rag .
 Free-plan limits: the service sleeps after ~15 minutes idle (first reply then takes about a minute), and RAM is 512 MB.
 If the service is killed for memory, set `EMBEDDER=hashing` to boot (much weaker Arabic retrieval) or move to a paid instance.
 Hugging Face Docker Spaces need a PRO subscription, so `backend/hf-space/` is only a template for that case.
+
+## Deploy on Vercel (free Hobby plan, no card)
+The repo root has `api/index.py`, `vercel.json` and `requirements.txt` for this. Embeddings come from the Gemini API
+(`EMBEDDER=gemini`), so no model is installed and the function stays small.
+1. vercel.com → sign in with GitHub → Add New → Project → import this repo. Leave **Root Directory** empty, Framework "Other".
+2. Environment Variables: `GROQ_API_KEY`, `GOOGLE_API_KEY`, `EMBEDDER=gemini`, `ALLOWED_ORIGINS=https://omarelnabawi.github.io`.
+3. Deploy, then open `https://<project>.vercel.app/health` (expect `"llm_configured": true`).
+4. Put the URL in `config.js` (`chatApi`) and publish the site.
+Notes: the index is rebuilt (one Gemini embedding call) on each cold start; the rate limit is per instance, so the
+daily cap is approximate; streaming support on Vercel's Python runtime is not verified from the build sandbox, and the
+page falls back to its built-in quick answers if the call fails.

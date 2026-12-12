@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     llm_max_tokens: int = 500
 
     # retrieval
-    embedder: str = "fastembed"       # fastembed | hashing
+    embedder: str = "fastembed"       # fastembed | gemini | hashing
     embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
     profile_dir: Path = ROOT / "profile"
     index_dir: Path = ROOT / "backend" / "index"

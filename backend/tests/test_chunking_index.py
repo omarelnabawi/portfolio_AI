@@ -51,3 +51,34 @@ def test_save_load_roundtrip(index, tmp_path):
     loaded = HybridIndex.load(tmp_path, HashingEmbedder())
     assert loaded is not None and len(loaded.chunks) == len(index.chunks)
     assert HybridIndex.load(tmp_path / "missing", HashingEmbedder()) is None
+
+
+def test_gemini_embedder_batches_and_uses_task_types():
+    import json
+
+    import httpx
+    import numpy as np
+
+    from app.embeddings import GeminiEmbedder
+
+    seen = []
+
+    def handler(req):
+        body = json.loads(req.content)
+        seen.append((body["requests"][0]["taskType"], len(body["requests"]), req.headers["x-goog-api-key"]))
+        return httpx.Response(200, json={"embeddings": [{"values": [3.0, 4.0] + [0.0] * 6} for _ in body["requests"]]})
+
+    emb = GeminiEmbedder("k", dim=8, client=httpx.Client(transport=httpx.MockTransport(handler)))
+    docs = emb.embed(["a"] * 150)          # 150 texts -> 2 batches (100 + 50)
+    q = emb.embed_query(["hello"])
+    assert [s[:2] for s in seen] == [("RETRIEVAL_DOCUMENT", 100), ("RETRIEVAL_DOCUMENT", 50), ("RETRIEVAL_QUERY", 1)]
+    assert seen[0][2] == "k" and docs.shape == (150, 8)
+    assert np.allclose(np.linalg.norm(q, axis=1), 1.0)
+
+
+def test_gemini_embedder_requires_key():
+    import pytest
+
+    from app.embeddings import GeminiEmbedder
+    with pytest.raises(RuntimeError):
+        GeminiEmbedder("")

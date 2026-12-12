@@ -1,0 +1,8 @@
+# Used by the Vercel deployment (api/index.py). EMBEDDER=gemini there, so no local model is installed.
+fastapi>=0.115,<1.0
+httpx>=0.27,<1.0
+pydantic>=2.9,<3.0
+pydantic-settings>=2.6,<3.0
+pyyaml>=6.0
+numpy>=1.26
+faiss-cpu>=1.8
