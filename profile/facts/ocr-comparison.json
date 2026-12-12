@@ -1,0 +1,30 @@
+{
+  "slug": "ocr-comparison",
+  "repo": "Text-detection-with-Python",
+  "visibility": "public",
+  "last_push": "2026-02-14",
+  "file_count": 10,
+  "languages": [
+    {
+      "name": "Python",
+      "files": 4
+    }
+  ],
+  "dependencies": [
+    "easyocr",
+    "numpy",
+    "pandas",
+    "pytesseract",
+    "streamlit",
+    "torch",
+    "torchvision"
+  ],
+  "tests": 0,
+  "has_docker": false,
+  "has_ci": false,
+  "has_readme": true,
+  "readme_chars": 3679,
+  "has_notebooks": false,
+  "model_weights_committed": 0,
+  "env_file_committed": false
+}

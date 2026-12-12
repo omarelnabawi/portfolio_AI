@@ -1,0 +1,6 @@
+{
+  "_comment": "Add one entry per expression photo (same camera, light and head position). Only 'neutral' is required; missing ones fall back to it. See docs in expressions.js.",
+  "frames": {
+    "neutral": "assets/omar.webp"
+  }
+}

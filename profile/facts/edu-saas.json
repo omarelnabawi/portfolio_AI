@@ -1,0 +1,46 @@
+{
+  "slug": "edu-saas",
+  "repo": "EDU_SAAS",
+  "visibility": "public",
+  "last_push": "2026-12-07",
+  "file_count": 165,
+  "languages": [
+    {
+      "name": "Python",
+      "files": 60
+    },
+    {
+      "name": "TypeScript",
+      "files": 14
+    },
+    {
+      "name": "Shell",
+      "files": 7
+    },
+    {
+      "name": "CSS",
+      "files": 1
+    }
+  ],
+  "dependencies": [
+    "alembic",
+    "fastapi",
+    "httpx",
+    "next",
+    "psycopg",
+    "pydantic",
+    "pydantic-settings",
+    "pytest",
+    "react",
+    "sqlalchemy",
+    "uvicorn"
+  ],
+  "tests": 82,
+  "has_docker": true,
+  "has_ci": false,
+  "has_readme": true,
+  "readme_chars": 8618,
+  "has_notebooks": false,
+  "model_weights_committed": 0,
+  "env_file_committed": false
+}

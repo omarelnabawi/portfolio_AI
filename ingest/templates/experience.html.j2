@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ cv.name }} - Experience & Projects</title>
+<link rel="stylesheet" href="experience.css">
+</head>
+<body>
+
+<section class="cover">
+  <div class="eyebrow">Experience &amp; Projects</div>
+  <h1>{{ cv.name }}</h1>
+  <div class="role">{{ cv.title }}</div>
+  <div class="contact">
+    <span>{{ cv.location }}</span>
+    <span>{{ cv.email }}</span>
+    <span>{{ cv.phone }}</span>
+    <a href="{{ cv.links.linkedin }}">{{ cv.links.linkedin | replace('https://', '') }}</a>
+    <a href="{{ cv.links.github }}">{{ cv.links.github | replace('https://', '') }}</a>
+    <a href="{{ cv.links.portfolio }}">{{ cv.links.portfolio | replace('https://', '') | trim('/') }}</a>
+  </div>
+  <p class="summary">{{ cv.summary }}</p>
+  <div class="provenance">
+    <strong>How this document was made.</strong> The project pages below are written from the public
+    GitHub repositories at {{ cv.links.github | replace('https://', '') }}. Each page separates what the code
+    contains today from what is planned, and the "Verified from repository" boxes are counted directly
+    from the files (languages, dependencies, tests). Private repositories are not included; a project whose code is private is described by its idea only and is marked as such.
+    Generated {{ generated }}.
+  </div>
+</section>
+
+<h2 class="section"><span>01</span>Skills</h2>
+<div class="skills">
+{% for g in cv.skills %}
+  <div class="skill"><h4>{{ g.group }}</h4><div class="chips">{% for i in g['items'] %}<span class="chip">{{ i }}</span>{% endfor %}</div></div>
+{% endfor %}
+</div>
+
+<h2 class="section"><span>02</span>Experience</h2>
+{% for j in cv.experience %}
+<div class="job">
+  <div class="period">{{ j.period }}</div>
+  <h3>{{ j.role }}</h3>
+  <div class="org">{{ j.org }}</div>
+  <ul>{% for p in j.points %}<li>{{ p }}</li>{% endfor %}</ul>
+</div>
+{% endfor %}
+
+<h2 class="section"><span>03</span>Featured projects</h2>
+{% for p in projects %}
+<article class="project">
+  <header>
+    <h3>{{ p.title }}</h3>
+    <div class="meta">
+      <span class="status">{{ p.status }}</span>
+      {% if p.repo %}<a href="{{ p.repo }}">{{ p.repo | replace('https://', '') }}</a>{% else %}<span>Private repository - description only</span>{% endif %}
+    </div>
+    <div class="chips" style="margin-top:2.5mm">{% for s in p.stack %}<span class="chip">{{ s }}</span>{% endfor %}</div>
+  </header>
+  {{ p.html | safe }}
+  {% if p.facts %}
+  <div class="facts">
+    <h5>Verified from repository</h5>
+    <dl>
+      <dt>Languages</dt><dd>{% for l in p.facts.languages[:4] %}{{ l.name }} ({{ l.files }} files){% if not loop.last %}, {% endif %}{% endfor %}</dd>
+      {% if p.facts.dependencies %}<dt>Key libraries</dt><dd>{{ p.facts.dependencies | join(', ') }}</dd>{% endif %}
+      <dt>Test functions</dt><dd>{{ p.facts.tests if p.facts.tests else 'none in the repository' }}</dd>
+      <dt>Docker</dt><dd>{{ 'yes' if p.facts.has_docker else 'no' }}</dd>
+      <dt>Files tracked</dt><dd>{{ p.facts.file_count }}</dd>
+      <dt>Last updated</dt><dd>{{ p.facts.last_push }}</dd>
+    </dl>
+  </div>
+  {% endif %}
+</article>
+{% endfor %}
+
+<h2 class="section"><span>04</span>Other repositories</h2>
+<table>
+  <colgroup><col style="width:25%"><col style="width:49%"><col style="width:16%"><col style="width:10%"></colgroup>
+  <thead><tr><th>Repository</th><th>What it is</th><th>Tech</th><th>Updated</th></tr></thead>
+  <tbody>
+  {% for r in appendix %}
+    <tr>
+      <td class="n"><a href="https://github.com/omarelnabawi/{{ r.repo.split(' / ')[0] }}">{{ r.repo }}</a></td>
+      <td>{{ r.blurb }}</td>
+      <td class="t">{{ r.tech }}</td>
+      <td class="t">{{ r.last_push[:7] }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2 class="section"><span>05</span>Education &amp; certifications</h2>
+<div class="edu">
+  <div>
+    {% for e in cv.education %}
+    <h4>{{ e.degree }}</h4>
+    <div>{{ e.school }}<br><span class="mono" style="font-size:8pt;color:#7c84a0">{{ e.period }}</span></div>
+    <ul>{% for n in e.notes %}<li>{{ n }}</li>{% endfor %}</ul>
+    {% endfor %}
+    <h4>Languages</h4>
+    <ul>{% for l in cv.languages %}<li>{{ l }}</li>{% endfor %}</ul>
+  </div>
+  <div>
+    {% for c in cv.certifications %}
+    <h4>{{ c.group }}</h4>
+    <ul>{% for i in c['items'] %}<li>{{ i }}</li>{% endfor %}</ul>
+    {% endfor %}
+  </div>
+</div>
+
+</body>
+</html>

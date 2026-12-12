@@ -1,0 +1,16 @@
+# Which GitHub repos feed the PDF / RAG.
+#   tier: feature  -> full page in the PDF (needs profile/projects/<slug>.md)
+#   tier: concept  -> full page from profile/projects/<slug>.md for a PRIVATE project: no repo link, no facts box, never cloned
+#   tier: appendix -> one line in the "Other repositories" table (blurb below)
+# PRIVATE repositories are never listed here and are never ingested: this file, the PDF and the
+# RAG index are all public. To include a private repo, make a sanitised public write-up by hand.
+repos:
+  # ---- feature projects (read in full) ----
+  - {slug: personal-assistant, repo: Personal_assistant-, clone_dir: personal_assistant-, tier: feature, last_push: "2026-10-18"}
+  - {slug: mini-rag, repo: MINI-RAG, clone_dir: mini-rag, tier: feature, last_push: "2026-10-05"}
+  - {slug: edu-saas, repo: EDU_SAAS, clone_dir: edu_saas, tier: feature, last_push: "2026-12-07"}
+  - {slug: expertech, tier: concept}   # private repo: description only, no link, no ingestion of code
+  - {slug: lungcancer-xray, repo: LungCancer_XRay, clone_dir: lungcancer_xray, tier: feature, last_push: "2026-08-26"}
+  - {slug: ocr-comparison, repo: Text-detection-with-Python, clone_dir: text-detection-with-python, tier: feature, last_push: "2026-02-14"}
+  # ---- appendix (one-liners taken from each repo's README) ----
+  - {slug: face-blurring, repo: Face_Blurring, clone_dir: face_blurring, tier: appendix, last_push: "2026-02-17", blurb: "Streamlit app that detects and blurs faces in images, videos and live webcam (OpenCV, MediaPipe)."}

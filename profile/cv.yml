@@ -1,0 +1,163 @@
+name: Omar El Nabawi
+title: AI Engineer
+location: Menofia, Egypt
+email: omarelnabawi@gmail.com
+phone: +20 106 794 9662
+links:
+  linkedin: https://www.linkedin.com/in/omarelnabawi/
+  github: https://github.com/omarelnabawi
+  portfolio: https://omarelnabawi.github.io/portfolio_AI/
+summary: AI Engineer with hands-on experience across Machine Learning, Generative AI, and Computer Vision, building AI systems from data preparation and model development to deployment and evaluation. Skilled in Python, SQL, TensorFlow, PyTorch, scikit-learn, LangChain, and LangGraph, with experience developing RAG systems, AI agents, and production-oriented ML applications. Strong at analyzing data, diagnosing model issues, and turning AI capabilities into practical, reliable solutions.
+skills:
+- group: Programming & Tools
+  items:
+  - Python
+  - SQL
+  - Shell
+  - Git/GitHub
+  - Jupyter Notebook
+  - VS Code
+  - WSL2
+- group: ML/AI Frameworks & MLOps
+  items:
+  - PyTorch
+  - TensorFlow
+  - scikit-learn
+  - NLTK
+  - OpenCV
+  - MLflow
+  - Streamlit
+- group: LLM & Agentic AI
+  items:
+  - LangChain
+  - LangGraph
+  - LLM APIs (Groq, Gemini)
+  - Hugging Face
+  - Pydantic
+  - RAG
+  - Prompt Engineering
+  - Tool Calling
+  - MCP (Model Context Protocol)
+- group: Vector Search & Retrieval
+  items:
+  - FAISS
+  - BM25
+  - Hybrid retrieval (RRF)
+  - Multilingual embeddings
+- group: Backend & DevOps
+  items:
+  - FastAPI
+  - REST APIs
+  - Streaming (SSE)
+  - SQLAlchemy
+  - Alembic
+  - Docker & Docker Compose
+  - pytest
+  - logging
+- group: Data & Visualization
+  items:
+  - NumPy
+  - Pandas
+  - Matplotlib
+  - Seaborn
+  - MongoDB
+  - Power BI
+- group: Observability
+  items:
+  - LangSmith
+  - LangFuse
+- group: Voice & Audio Processing
+  items:
+  - sounddevice
+  - soundfile
+  - TTS
+- group: AI-Assisted Development
+  items:
+  - Spec-driven development (Spec Kit)
+  - Claude Code
+  - OpenCode
+experience:
+- role: Agentic AI and Generative AI System Developer Trainee
+  org: Digital Egypt Pioneers Initiative (DEPI)
+  period: Jul 2026 – Present
+  points:
+  - Studying Transformers & LLM architecture, LLM debugging and API integration, and advanced prompting techniques.
+  - Exploring the Hugging Face ecosystem, open-source LLMs, and OpenCLAW for building and deploying AI-driven solutions.
+  - Learning RAG (Retrieval-Augmented Generation) and memory systems, alongside Agentic AI fundamentals and multi-agent system design.
+  - Building AI applications with UI development, deployment, and monitoring best practices.
+  - Working toward a Capstone Project applying Agentic AI and Generative AI concepts end-to-end.
+- role: Machine Learning Trainee
+  org: National Telecommunication Institute (NTI)
+  period: Jan 2026 – Mar 2026
+  points:
+  - Intensive ML program covering supervised and unsupervised learning, including Linear & Logistic Regression, SVM, KNN, Naïve Bayes, Decision Trees, Random Forests, Boosting, K-Means, GMM, and PCA.
+  - Studied foundational Neural Networks and model selection best practices for real-world applications.
+  - Practised the full ML workflow, from data preprocessing and feature engineering to model evaluation and selection.
+- role: Big Data Trainee
+  org: Huawei x NTI
+  period: Jul 2025 – Aug 2025
+  points:
+  - Foundations of Big Data - distributed storage (HDFS), MapReduce, and core Apache Spark concepts.
+  - Introductory NoSQL (MongoDB), stream vs. batch processing, and ETL pipeline fundamentals; focused on principles rather than deep hands-on implementation.
+- role: Machine Learning Trainee
+  org: BHARAT
+  period: Jul 2024 – Aug 2024
+  points:
+  - Analyzed and compared multiple ML classification and regression algorithms (Logistic Regression, Decision Trees, SVM, Random Forest) using Python and scikit-learn, ranking models by accuracy and generalization performance to select the best fit per problem.
+  - Defined validation strategies including cross-validation and hold-out splits across 8+ project teams, standardizing model evaluation protocols to ensure reproducibility and prevent data leakage.
+  - Performed data quality validation, cleaning, and feature engineering on large structured datasets — handling missing values, outliers, and skewed distributions — directly improving model accuracy and reducing training noise.
+- role: AI Trainee
+  org: CODSOFT
+  period: Jun 2024 – Aug 2024
+  points:
+  - Sourced and evaluated public datasets for 3+ ML projects (classification, recommendation, regression), defining preprocessing pipelines and feature engineering for each.
+  - Deployed interactive ML web applications using Streamlit for real-time model inference.
+  - Trained models and tuned hyperparameters using grid search and cross-validation with TensorFlow and scikit-learn; analysed model errors to tackle underfitting and overfitting.
+- role: Data Analysis Trainee
+  org: National Telecommunication Institute (NTI)
+  period: Jun 2024 – Aug 2024
+  points:
+  - Explored and visualised large real-world datasets to identify distribution differences and anomalies that could affect model performance in deployment.
+  - Built interactive dashboards using Python (Matplotlib, Seaborn) and Excel to monitor KPIs.
+  - Used Python, SQL, and Pandas to clean and analyse big datasets into structured, model-ready formats with quality validation at each step.
+education:
+- degree: B.Sc. in Electronics & Communication Engineering
+  school: 6 October University, Giza, Egypt
+  period: Sep 2018 – Sep 2023
+  notes:
+  - 'Graduation Project grade: Excellent'
+  - 'Cumulative grade: Good'
+languages:
+- Arabic (Native)
+- English (Intermediate – B1 Upper)
+- German (Beginner – A2)
+certifications:
+- group: Python
+  items:
+  - Python Data Fundamentals (DataCamp)
+  - Python Data Associate (DataCamp)
+  - Python Programming Master (ElectroPi & Giza Systems)
+- group: MLOps & Deployment
+  items:
+  - Introduction to MLflow (DataCamp)
+  - MLOps Deployment and Life Cycling (DataCamp)
+  - MLOps Concepts (DataCamp)
+  - Introduction to Shell (DataCamp)
+  - ETL and ELT in Python (DataCamp)
+- group: AI & Deep Learning
+  items:
+  - Intro to Deep Learning (Kaggle)
+  - Artificial Neural Networks (ElectroPi & Giza Systems)
+  - New Era of Artificial Intelligence (ElectroPi & Giza Systems)
+- group: Machine Learning & Vision
+  items:
+  - Supervised Learning with scikit-learn (DataCamp)
+  - Computer Vision Foundation (ElectroPi & Giza Systems)
+  - Supervised Learning Foundation (ElectroPi & Giza Systems)
+  - Unsupervised Learning Foundation (ElectroPi & Giza Systems)
+  - Intro to Machine Learning (Kaggle)
+- group: Data Science & Big Data
+  items:
+  - Exploratory Data Analysis (ElectroPi & Giza Systems)
+  - Pandas (Kaggle)
+  - Big Data Fundamentals (Huawei & NTI)
