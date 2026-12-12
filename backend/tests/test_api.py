@@ -113,3 +113,10 @@ def test_pick_emotion_rules():
     assert pick_emotion("hi", "Hello!", False) == "smile"
     assert pick_emotion("x", "anything", True) == "apologetic"
     assert pick_emotion("LangGraph?", "Not in production yet; it is in progress.", False) == "serious"
+
+
+def test_boots_without_gemini_key(tmp_path):
+    from app.main import load_index
+    s = Settings(_env_file=None, embedder="gemini", google_api_key="", index_dir=tmp_path / "idx")
+    idx = load_index(s)
+    assert idx.embedder.name == "hashing" and len(idx.chunks) > 20

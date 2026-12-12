@@ -1,0 +1,8 @@
+ingest/build
+backend/index
+backend/tests
+backend/eval
+*.pdf
+assets/omar.webp
+node_modules
+.git

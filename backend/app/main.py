@@ -34,7 +34,12 @@ class ChatRequest(BaseModel):
 
 
 def load_index(settings: Settings) -> HybridIndex:
-    embedder = embedder_from_settings(settings)
+    try:
+        embedder = embedder_from_settings(settings)
+    except RuntimeError as e:  # e.g. EMBEDDER=gemini but no GOOGLE_API_KEY yet: boot with the offline embedder
+        log.warning("%s - falling back to the offline hashing embedder (weak Arabic retrieval)", e)
+        from app.embeddings import HashingEmbedder
+        embedder = HashingEmbedder()
     index = HybridIndex.load(settings.index_dir, embedder)
     if index is None:
         log.info("building index from %s", settings.profile_dir)
