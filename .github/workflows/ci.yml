@@ -11,7 +11,7 @@ jobs:
         run: |
           python tools/build_index.py
           git diff --exit-code index.html
-      - name: backend tests (offline: hashing embedder, mocked LLM)
+      - name: "backend tests (offline - hashing embedder, mocked LLM)"
         working-directory: backend
         run: |
           pip install fastapi httpx pydantic pydantic-settings pyyaml numpy faiss-cpu pytest pytest-asyncio
