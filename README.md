@@ -18,8 +18,7 @@ FastAPI backend for the assistant.
 | `assets/` | Portrait, `omar-cv.pdf` (2-page CV), `omar-experience.pdf` (project write-ups verified from GitHub). |
 | `backend/` | RAG API (FastAPI): hybrid retrieval (BM25 + dense vectors, reciprocal-rank fusion), Groq → Gemini fallback, SSE streaming, rate limits, evaluation set, tests. See [`backend/README.md`](backend/README.md). |
 | `profile/`, `ingest/` | Single source of truth for the CV, the PDFs and the RAG index. See [`profile/README.md`](profile/README.md). |
-| `api/`, `vercel.json`, `requirements.txt` | Vercel entry point for the backend. `render.yaml` is an alternative for Render. |
-| `avatar.js` | An earlier WebGL portrait experiment; not loaded by the page. |
+| `api/`, `vercel.json`, `requirements.txt` | Vercel entry point for the backend. |
 
 ## Run the site locally
 

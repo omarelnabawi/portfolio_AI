@@ -1,5 +1,5 @@
 # Build from the repo root:  docker build -f backend/Dockerfile -t omar-rag .
-# Hugging Face Spaces (Docker SDK) listens on 7860.
+# Listens on $PORT (default 7860).
 FROM python:3.12-slim
 ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 FASTEMBED_CACHE_PATH=/opt/fastembed
 WORKDIR /srv/backend
