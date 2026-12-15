@@ -58,12 +58,13 @@ The assistant is instructed to answer only from these documents and to say so wh
 | Part | State |
 |---|---|
 | Site (design, AR/EN, quick answers, CVs) | Done |
-| RAG backend | Built and tested offline (mocked LLM); real Groq/Gemini calls and Arabic retrieval quality with real embeddings still to be verified |
-| Live chat | Waiting for backend deployment and `chatApi` |
+| RAG backend | Live on Vercel: Groq → Gemini, Gemini embeddings, curated bilingual FAQ chunks, persona/safety probe (`backend/eval/live_probe.py`) |
+| Live chat | Connected (`config.js` → Vercel); falls back to quick answers if the API is down |
+| Mini RAG | Hidden from the site, CV and assistant until retrieval is built (`tier: hidden` in `profile/repos.yml`) |
 | Expression photos | Waiting for photos (see `assets/avatar/manifest.json`) |
 | Voice (tiny-voca + voice conversion) | Not started; needs recordings |
 
 ## Version history
 
 v0.1 content from the CV · v0.2 redesign · v0.3 animated portrait experiment · v0.4 experience PDF from GitHub ·
-v0.5 RAG backend · v0.6 calm redesign, AR/EN, recruiter quick answers, chat widget, expression system, 2-page CV.
+v0.5 RAG backend · v0.6 calm redesign, AR/EN, recruiter quick answers, chat widget, expression system, 2-page CV · v0.7 live backend, curated FAQ, CV with QR to the online copy.
