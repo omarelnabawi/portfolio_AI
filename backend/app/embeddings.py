@@ -65,14 +65,24 @@ class GeminiEmbedder:
         self.name, self.dim, self._model, self._key = f"gemini:{model}:{dim}", dim, model, api_key
         self._client = client or httpx.Client(timeout=30)
 
+    def _post(self, body: dict):
+        import time
+
+        for attempt, wait in enumerate((2, 6, 12, 0)):  # free tier rate-limits bursts (cold starts): back off on 429/5xx
+            r = self._client.post(self.URL.format(model=self._model), json=body, headers={"x-goog-api-key": self._key})
+            if r.status_code not in (429, 500, 502, 503) or not wait:
+                break
+            time.sleep(wait)
+        r.raise_for_status()
+        return r
+
     def _call(self, texts: list[str], task: str) -> np.ndarray:
         rows: list[list[float]] = []
         for i in range(0, len(texts), 100):  # API limit: 100 texts per batch
             batch = texts[i:i + 100]
             body = {"requests": [{"model": f"models/{self._model}", "content": {"parts": [{"text": t}]},
                                   "taskType": task, "outputDimensionality": self.dim} for t in batch]}
-            r = self._client.post(self.URL.format(model=self._model), json=body, headers={"x-goog-api-key": self._key})
-            r.raise_for_status()
+            r = self._post(body)
             rows += [e["values"] for e in r.json()["embeddings"]]
         return _normalise(np.array(rows, dtype="float32"))
 

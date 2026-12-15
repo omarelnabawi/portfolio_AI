@@ -43,7 +43,12 @@ def load_index(settings: Settings) -> HybridIndex:
     index = HybridIndex.load(settings.index_dir, embedder)
     if index is None:
         log.info("building index from %s", settings.profile_dir)
-        index = HybridIndex.build(build_chunks(settings.profile_dir), embedder)
+        try:
+            index = HybridIndex.build(build_chunks(settings.profile_dir), embedder)
+        except Exception as e:  # embedding API unavailable/rate-limited: stay up with the offline embedder
+            log.warning("embedding failed (%s) - using the offline hashing embedder", e)
+            from app.embeddings import HashingEmbedder
+            index = HybridIndex.build(build_chunks(settings.profile_dir), HashingEmbedder())
         try:
             index.save(settings.index_dir)
         except OSError as e:  # read-only file system on some hosts: keep it in memory
