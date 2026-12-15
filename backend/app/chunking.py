@@ -43,6 +43,9 @@ def _cv_chunks(cv: dict) -> list[Chunk]:
     out.append(Chunk("cv-contact", "cv:contact", "Contact",
                      f"Contact {name}: email {cv['email']}; LinkedIn {cv['links']['linkedin']}; GitHub {cv['links']['github']}. "
                      f"Location: {cv['location']}."))
+    if cv.get("availability"):
+        out.append(Chunk("cv-availability", "cv:availability", "Availability and work preferences",
+                         f"Availability of {name}: {' '.join(cv['availability'].split())}"))
     for g in cv["skills"]:
         out.append(Chunk(f"cv-skills-{_slug(g['group'])}", "cv:skills", f"Skills - {g['group']}",
                          f"Skills - {g['group']}: {', '.join(g['items'])}."))
