@@ -49,6 +49,13 @@
     return bestScore >= 2 ? best : null;
   }
 
+  // Minimal safe markdown for answers: escape first, then **bold**, `code` and "- " bullets.
+  function md(text) {
+    var h = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+    h = h.replace(/^\s*[-*] /gm, '\u2022 ').replace(/\n/g, '<br>');
+    return h;
+  }
   function add(cls, text) {
     var el = document.createElement('div'); el.className = 'msg ' + cls; el.textContent = text;
     log.appendChild(el); log.scrollTop = log.scrollHeight; return el;
@@ -110,7 +117,7 @@
           if (m[1] === 'sources') sources = data;
           else if (m[1] === 'token') {
             if (!got && window.omarExpr) omarExpr.state('talking');
-            got += data.text; bot.textContent = got; log.scrollTop = log.scrollHeight;
+            got += data.text; bot.innerHTML = md(got); log.scrollTop = log.scrollHeight;
           } else if (m[1] === 'done') emotion = data.emotion || emotion;
           else if (m[1] === 'error') throw new Error(data.message);
         }
