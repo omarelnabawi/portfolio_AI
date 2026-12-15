@@ -101,6 +101,10 @@ def build_chunks(profile_dir: Path) -> list[Chunk]:
         elif r["tier"] == "appendix":
             chunks.append(Chunk(f"repo-{r['slug']}", f"repo:{r['slug']}", f"Other repository - {r['repo']}",
                                 f"Other GitHub repository {r['repo']} (updated {str(r['last_push'])[:7]}): {r['blurb']}"))
+    faq = profile_dir / "faq.yml"
+    if faq.exists():
+        for f in yaml.safe_load(faq.read_text(encoding="utf-8")):
+            chunks.append(Chunk(f"faq-{f['id']}", f"faq:{f['id']}", f["title"], " ".join(f["text"].split())))
     chunks.append(Chunk("meta-scope", "meta:scope", "About this assistant",
                         "This assistant answers only from the public profile documents: the CV, the project write-ups "
                         "and the public GitHub repositories. Private repositories are not included, and anything marked "

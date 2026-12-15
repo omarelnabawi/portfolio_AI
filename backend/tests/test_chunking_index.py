@@ -14,7 +14,8 @@ def test_chunk_ids_unique_and_nonempty(settings):
 
 def test_no_private_data_in_chunks(settings):
     blob = "\n".join(c.text for c in build_chunks(settings.profile_dir))
-    assert not re.search(r"\+?\d[\d\s-]{9,}", blob), "phone-like number leaked"
+    blob_no_public = blob.replace("+20 106 794 9662", "")  # the owner's own phone is intentionally public
+    assert not re.search(r"\+?\d[\d\s-]{9,}", blob_no_public), "phone-like number leaked"
     assert "github.com/omarelnabawi/expertech" not in blob.lower()
     assert "password" not in blob.lower()
 

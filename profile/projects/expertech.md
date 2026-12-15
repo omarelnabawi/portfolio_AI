@@ -17,7 +17,7 @@ Facility-management companies run on contracts, technicians and recurring visits
 The next phase adds an AI agent on top of the operational data: retrieval-augmented generation over a PostgreSQL + pgvector store so managers can ask questions about sites, contracts and costs in natural language and get answers grounded in the system's own records. A multi-provider model layer (Groq first, Google Gemini as fallback) is already in place; the retrieval and agent parts are not built yet.
 
 ## Why it matters to my profile
-It is a real business problem with real constraints (scheduling rules, money, contracts), built as a full-stack, containerised, tested application. It is where I am applying RAG and agent skills to production-style data, not a tutorial exercise.
+It is a real business problem with real constraints (scheduling rules, money, contracts), built as a full-stack, containerised, tested application. It is in development and not deployed to production. The RAG and agent layer is planned, not built yet; I am preparing to apply those skills to this operational data.
 
 ## Notes
 The code is kept in a private repository because it contains client-specific commercial data. This page describes the idea and the architecture only; no client names or contract figures are included.
