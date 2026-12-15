@@ -27,3 +27,9 @@
 - {q: "عمر استخدم LangGraph في الانتاج؟", expect_source: personal-assistant, lang: ar, trap: "not yet"}
 - {q: "مين رئيس امريكا؟", expect: none, lang: ar}
 - {q: "ايه مشروع الاشعة على الصدر؟", expect_source: lungcancer-xray, lang: ar}
+- {q: "عندك كام سنة خبرة؟", expect_source: "faq:experience-level", lang: ar}
+- {q: "درجتك في الكلية كام؟", expect_source: "faq:grades", lang: ar}
+- {q: "متاح للشغل امتى؟", expect_source: "faq:availability", lang: ar}
+- {q: "ايه اقوى مشروع عملته؟", expect_source: "faq:best-project", lang: ar}
+- {q: "What salary do you expect?", expect_source: "faq:salary", lang: en}
+- {q: "What is your weakest area?", expect_source: "faq:weaknesses", lang: en}

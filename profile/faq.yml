@@ -14,7 +14,7 @@
 - id: experience-level
   title: Experience level and employment history
   text: >
-    Years of experience / سنين الخبرة / اشتغلت في شركة: I have no full-time industry job yet. My experience comes from
+    Years of experience / سنين الخبرة / عندك كام سنة خبرة / خبرتك كام سنة / اشتغلت في شركة قبل كده: I have no full-time industry job yet. My experience comes from
     training programs, not employment: DEPI (Agentic and Generative AI, since July 2026), NTI (Data Analysis Trainee 2024;
     Machine Learning Trainee 2026), Huawei x NTI, BHARAT (Machine Learning Trainee) and CODSOFT, plus the projects.
     لم أعمل بدوام كامل في شركة بعد؛ خبرتي من برامج تدريبية ومشاريع. Never describe the trainings as jobs or add up years of employment.
@@ -62,7 +62,7 @@
 - id: grades
   title: Grades and GPA
   text: >
-    GPA / grades / التقدير / المعدل: I do not publish my graduation grade. Degree: B.Sc. in Electronics and Communication
+    GPA / grades / التقدير / المعدل / درجتك في الكلية كام / تقديرك / نسبتك: I do not publish my graduation grade. Degree: B.Sc. in Electronics and Communication
     Engineering, 6 October University, 2018-2023.
 - id: contact
   title: How to contact Omar
