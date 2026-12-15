@@ -4,6 +4,5 @@
       "includeFiles": "{backend/app,profile}/**",
       "maxDuration": 30
     }
-  },
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+  }
 }
