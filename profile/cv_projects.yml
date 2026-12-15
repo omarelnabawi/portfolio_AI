@@ -3,11 +3,11 @@
 projects:
   - title: AI Portfolio Assistant (RAG)
     stack: Python, FastAPI, FAISS, BM25, Groq, Gemini
-    status: Backend built · chat UI in progress
+    status: Live on this portfolio
     link: https://github.com/omarelnabawi/portfolio_AI
     bullets:
       - "Built a grounded RAG backend that answers questions about my profile in Arabic and English, using hybrid retrieval (BM25 + FAISS dense search, reciprocal-rank fusion), multilingual embeddings, query rewriting and streamed (SSE) answers."
-      - "Added Groq-to-Gemini model fallback, rate limiting, a 30-question evaluation set, 22 automated tests and a Dockerfile for deployment."
+      - "Added Groq-to-Gemini model fallback, rate limiting, a 30-question evaluation set, 27 automated tests and a Dockerfile for deployment."
   - title: EDU_SAAS - Arabic Lesson-Grounded AI Tutor
     stack: FastAPI, SQLAlchemy, Alembic, Next.js, Docker, pytest
     status: Demo-ready MVP
@@ -21,12 +21,6 @@ projects:
     link: https://github.com/omarelnabawi/Personal_assistant-
     bullets:
       - "Built a resilient multi-provider LLM router (three Groq models in order, then Gemini) with typed settings and a configurable bilingual system prompt. In progress: conversation memory, LangGraph orchestration, tool calling and voice."
-  - title: Mini RAG System
-    stack: Python, FastAPI, LangChain, MongoDB, Docker
-    status: In progress
-    link: https://github.com/omarelnabawi/MINI-RAG
-    bullets:
-      - "Built the ingestion half of a RAG backend: validated file-upload API, loader-based processing with LangChain text chunking, and async MongoDB (Motor) storage with Pydantic models. In progress: embeddings, vector store and retrieval."
   - title: EXPERTECH FM - Facility-Management Platform
     stack: FastAPI, PostgreSQL, React, Docker
     status: Private · in development

@@ -4,6 +4,7 @@ from pathlib import Path
 
 import os
 
+import segno
 import yaml
 from jinja2 import Environment, FileSystemLoader
 from playwright.sync_api import sync_playwright
@@ -17,7 +18,9 @@ def main() -> None:
     cv = yaml.safe_load((ROOT / "profile/cv.yml").read_text(encoding="utf-8"))
     pr = yaml.safe_load((ROOT / "profile/cv_projects.yml").read_text(encoding="utf-8"))
     env = Environment(loader=FileSystemLoader(ROOT / "ingest/templates"), autoescape=True)
-    html = env.get_template("cv.html.j2").render(cv=cv, projects=pr["projects"], cert_link=pr["certifications_link"])
+    qr_url = cv["links"]["portfolio"].rstrip("/") + "/assets/omar-cv.pdf"
+    qr = segno.make(qr_url, error="m").svg_data_uri(scale=6, border=2, dark="#000", light="#fff")
+    html = env.get_template("cv.html.j2").render(qr=qr, qr_url=qr_url, cv=cv, projects=pr["projects"], cert_link=pr["certifications_link"])
     OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
     OUT_HTML.write_text(html, encoding="utf-8")
     with sync_playwright() as p:

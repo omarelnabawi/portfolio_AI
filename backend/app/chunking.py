@@ -55,7 +55,7 @@ def _cv_chunks(cv: dict) -> list[Chunk]:
                          f"Experience: {j['role']} at {j['org']} ({j['period']}). {pts}"))
     for e in cv["education"]:
         out.append(Chunk("cv-education", "cv:education", "Education",
-                         f"Education: {e['degree']}, {e['school']} ({e['period']}). {'; '.join(e['notes'])}."))
+                         f"Education: {e['degree']}, {e['school']} ({e['period']}). {'; '.join(e.get('notes', []))}".strip()))
     out.append(Chunk("cv-languages", "cv:languages", "Languages", f"Languages spoken: {'; '.join(cv['languages'])}."))
     for g in cv["certifications"]:
         out.append(Chunk(f"cv-cert-{_slug(g['group'])}", "cv:certifications", f"Certifications - {g['group']}",

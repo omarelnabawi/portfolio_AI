@@ -7,7 +7,7 @@
 repos:
   # ---- feature projects (read in full) ----
   - {slug: personal-assistant, repo: Personal_assistant-, clone_dir: personal_assistant-, tier: feature, last_push: "2026-10-18"}
-  - {slug: mini-rag, repo: MINI-RAG, clone_dir: mini-rag, tier: feature, last_push: "2026-10-05"}
+  - {slug: mini-rag, repo: MINI-RAG, clone_dir: mini-rag, tier: hidden, last_push: "2026-10-05"}
   - {slug: edu-saas, repo: EDU_SAAS, clone_dir: edu_saas, tier: feature, last_push: "2026-12-07"}
   - {slug: expertech, tier: concept}   # private repo: description only, no link, no ingestion of code
   - {slug: lungcancer-xray, repo: LungCancer_XRay, clone_dir: lungcancer_xray, tier: feature, last_push: "2026-08-26"}
