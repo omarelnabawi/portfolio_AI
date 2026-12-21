@@ -60,6 +60,7 @@ The assistant is instructed to answer only from these documents and to say so wh
 | Site (design, AR/EN, quick answers, CVs) | Done |
 | RAG backend | Live on Vercel: Groq → Gemini, Gemini embeddings, curated bilingual FAQ chunks, persona/safety probe (`backend/eval/live_probe.py`) |
 | Live chat | Connected (`config.js` → Vercel); falls back to quick answers if the API is down |
+| EXPERTECH | Described as built and tested (assistant with tools, document RAG, reports), private, not yet deployed |
 | Mini RAG | Hidden from the site, CV and assistant until retrieval is built (`tier: hidden` in `profile/repos.yml`) |
 | Expression photos | Waiting for photos (see `assets/avatar/manifest.json`) |
 | Voice (tiny-voca + voice conversion) | Not started; needs recordings |
