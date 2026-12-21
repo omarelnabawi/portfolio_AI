@@ -34,9 +34,12 @@
 - id: rag
   title: What has Omar built with RAG
   text: >
-    RAG experience / بنيت RAG / هل بنيت RAG: yes. The assistant on this portfolio is a working RAG system: hybrid retrieval
-    (BM25 + FAISS with reciprocal-rank fusion), Gemini embeddings, Arabic query rewriting, streamed answers, Groq-to-Gemini
-    fallback, and a 30-question evaluation set. EDU_SAAS grounds an Arabic tutor in approved lesson text. EXPERTECH (private, not yet deployed) has an assistant with read-only tools plus RAG over uploaded documents on pgvector, tested with mocked models.
+    RAG experience / بنيت RAG / هل بنيت RAG: yes, two separate systems. (1) The assistant on this portfolio is a live RAG
+    system: hybrid retrieval (BM25 + FAISS with reciprocal-rank fusion), Gemini embeddings, Arabic query rewriting, streamed
+    answers, Groq-to-Gemini fallback and a 30-question evaluation set. (2) EXPERTECH (private, not yet deployed) has a
+    different RAG: uploaded documents are chunked, embedded with Gemini and stored in PostgreSQL + pgvector, and answers cite file and
+    page; it is tested with mocked models. EDU_SAAS grounds an Arabic tutor in approved lesson text. Do not mix the two RAG
+    systems up: BM25 and FAISS belong to the portfolio assistant only.
 - id: agents
   title: LangGraph, agents and production
   text: >

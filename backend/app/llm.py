@@ -168,7 +168,10 @@ class LLMRouter:
                                 yield text
                         tail = strip.flush()
                         if tail:
+                            sent = True
                             yield tail
+                        if not sent:  # some reasoning models spend the budget on hidden thinking and answer nothing
+                            raise ProviderError("empty answer", retryable=False)
                         return
                     except ProviderError as e:
                         if sent:

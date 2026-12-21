@@ -74,3 +74,13 @@ def test_think_stripper_removes_reasoning_across_chunks():
     out = t.feed("Hi <thi") + t.feed("nk>secret</thi") + t.feed("nk> there") + t.flush()
     assert "secret" not in out and "think" not in out
     assert out.replace("  ", " ").strip() == "Hi there"
+
+
+async def test_empty_answer_falls_to_next_model():
+    def handler(req):
+        if "m1" in req.content.decode():
+            return httpx.Response(200, text=sse_groq())  # no content at all
+        return httpx.Response(200, text=sse_groq("ok"))
+
+    r = router(handler, groq_api_key="k", groq_models="m1,m2")
+    assert await collect(r) == "ok"
