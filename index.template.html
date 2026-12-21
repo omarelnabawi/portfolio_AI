@@ -283,9 +283,10 @@
             <label>[[Name || الاسم]]<input name="name" required autocomplete="name"></label>
             <label>[[Email || البريد الإلكتروني]]<input name="email" type="email" required autocomplete="email" dir="ltr"></label>
             <label>[[Subject || الموضوع]]<input name="subject" required></label>
-            <label>[[Message || الرسالة]]<textarea name="message" rows="4" required></textarea></label>
+            <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+            <label>[[Message || الرسالة]]<textarea name="message" rows="4" required maxlength="2000"></textarea></label>
             <button class="btn primary" type="submit">[[Send message || إرسال]]</button>
-            <p class="note">[[Opens your email app with the message ready to send. || يفتح تطبيق البريد لديك والرسالة جاهزة للإرسال.]]</p>
+            <p class="note" id="contact-status" role="status">[[Your message reaches me directly; your email is used only to reply. || رسالتك تصلني مباشرة، ويُستخدم بريدك للرد فقط.]]</p>
           </form>
         </div>
       </div>
@@ -308,8 +309,17 @@
       <div><strong>[[Omar's AI assistant || مساعد عمر الذكي]]</strong><small>[[An AI that answers from Omar's documents, not Omar himself. || ذكاء اصطناعي يجيب من ملفات عمر، وليس عمر نفسه.]]</small></div>
       <button type="button" class="chat-x" id="chat-close" aria-label="Close">×</button>
     </header>
+    <div class="chat-bar"><span>[[Chats are not saved. || المحادثات لا تُحفظ.]]</span> <button type="button" class="linkbtn" id="chat-share" hidden>[[Send this chat to Omar || أرسل هذه المحادثة إلى عمر]]</button></div>
     <div class="chat-log" id="chat-log" aria-live="polite"></div>
     <div class="chat-chips" id="chat-chips"></div>
+    <form class="chat-share" id="share-form" hidden>
+      <label>[[Your name (optional) || اسمك (اختياري)]]<input name="name" maxlength="80" autocomplete="name"></label>
+      <label>[[Your email, so Omar can reply || بريدك ليتمكن عمر من الرد]]<input name="email" type="email" required dir="ltr" autocomplete="email"></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" name="consent" required> <span>[[I agree that Omar can read this conversation. || أوافق على أن يقرأ عمر هذه المحادثة.]]</span></label>
+      <div class="share-actions"><button class="btn primary" type="submit">[[Send || إرسال]]</button><button class="btn" type="button" id="share-cancel">[[Cancel || إلغاء]]</button></div>
+      <p class="note" id="share-status" role="status"></p>
+    </form>
     <form class="chat-form" id="chat-form" autocomplete="off">
       <input id="chat-input" maxlength="500" placeholder="Ask about projects, skills, availability…" data-ph-en="Ask about projects, skills, availability…" data-ph-ar="اسأل عن المشاريع أو المهارات أو التوفّر…" aria-label="Your question">
       <button class="btn primary" type="submit">[[Send || إرسال]]</button>

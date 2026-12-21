@@ -7,18 +7,18 @@ from datetime import date
 
 
 class SlidingWindowLimiter:
-    def __init__(self, per_minute: int):
-        self.per_minute = per_minute
+    def __init__(self, per_minute: int, window: float = 60.0):
+        self.per_minute, self.window = per_minute, window
         self.hits: dict[str, deque[float]] = defaultdict(deque)
 
     def check(self, key: str, now: float | None = None) -> float:
         """Return 0 if allowed (and record it), else seconds until the caller may retry."""
         now = time.monotonic() if now is None else now
         q = self.hits[key]
-        while q and now - q[0] >= 60:
+        while q and now - q[0] >= self.window:
             q.popleft()
         if len(q) >= self.per_minute:
-            return 60 - (now - q[0])
+            return self.window - (now - q[0])
         q.append(now)
         return 0.0
 

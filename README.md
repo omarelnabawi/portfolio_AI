@@ -69,3 +69,6 @@ The assistant is instructed to answer only from these documents and to say so wh
 
 v0.1 content from the CV · v0.2 redesign · v0.3 animated portrait experiment · v0.4 experience PDF from GitHub ·
 v0.5 RAG backend · v0.6 calm redesign, AR/EN, recruiter quick answers, chat widget, expression system, 2-page CV · v0.7 live backend, curated FAQ, CV with QR to the online copy.
+
+## Contact form and "send this chat to Omar"
+`POST /contact` and `POST /share-chat` email the owner through Resend (plain text, `Reply-To` = the visitor). Chats are never stored; a conversation is sent only when the visitor clicks the button and ticks the consent box. Protection: honeypot field, 3 messages / 10 min / IP, 30 / day. Set `RESEND_API_KEY` (and optionally `NOTIFY_TO`) in Vercel; without it the form falls back to `mailto:`.

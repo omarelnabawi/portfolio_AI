@@ -283,9 +283,10 @@
             <label><span lang="en">Name</span><span lang="ar">الاسم</span><input name="name" required autocomplete="name"></label>
             <label><span lang="en">Email</span><span lang="ar">البريد الإلكتروني</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
             <label><span lang="en">Subject</span><span lang="ar">الموضوع</span><input name="subject" required></label>
-            <label><span lang="en">Message</span><span lang="ar">الرسالة</span><textarea name="message" rows="4" required></textarea></label>
+            <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+            <label><span lang="en">Message</span><span lang="ar">الرسالة</span><textarea name="message" rows="4" required maxlength="2000"></textarea></label>
             <button class="btn primary" type="submit"><span lang="en">Send message</span><span lang="ar">إرسال</span></button>
-            <p class="note"><span lang="en">Opens your email app with the message ready to send.</span><span lang="ar">يفتح تطبيق البريد لديك والرسالة جاهزة للإرسال.</span></p>
+            <p class="note" id="contact-status" role="status"><span lang="en">Your message reaches me directly; your email is used only to reply.</span><span lang="ar">رسالتك تصلني مباشرة، ويُستخدم بريدك للرد فقط.</span></p>
           </form>
         </div>
       </div>
@@ -308,8 +309,17 @@
       <div><strong><span lang="en">Omar's AI assistant</span><span lang="ar">مساعد عمر الذكي</span></strong><small><span lang="en">An AI that answers from Omar's documents, not Omar himself.</span><span lang="ar">ذكاء اصطناعي يجيب من ملفات عمر، وليس عمر نفسه.</span></small></div>
       <button type="button" class="chat-x" id="chat-close" aria-label="Close">×</button>
     </header>
+    <div class="chat-bar"><span><span lang="en">Chats are not saved.</span><span lang="ar">المحادثات لا تُحفظ.</span></span> <button type="button" class="linkbtn" id="chat-share" hidden><span lang="en">Send this chat to Omar</span><span lang="ar">أرسل هذه المحادثة إلى عمر</span></button></div>
     <div class="chat-log" id="chat-log" aria-live="polite"></div>
     <div class="chat-chips" id="chat-chips"></div>
+    <form class="chat-share" id="share-form" hidden>
+      <label><span lang="en">Your name (optional)</span><span lang="ar">اسمك (اختياري)</span><input name="name" maxlength="80" autocomplete="name"></label>
+      <label><span lang="en">Your email, so Omar can reply</span><span lang="ar">بريدك ليتمكن عمر من الرد</span><input name="email" type="email" required dir="ltr" autocomplete="email"></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" name="consent" required> <span><span lang="en">I agree that Omar can read this conversation.</span><span lang="ar">أوافق على أن يقرأ عمر هذه المحادثة.</span></span></label>
+      <div class="share-actions"><button class="btn primary" type="submit"><span lang="en">Send</span><span lang="ar">إرسال</span></button><button class="btn" type="button" id="share-cancel"><span lang="en">Cancel</span><span lang="ar">إلغاء</span></button></div>
+      <p class="note" id="share-status" role="status"></p>
+    </form>
     <form class="chat-form" id="chat-form" autocomplete="off">
       <input id="chat-input" maxlength="500" placeholder="Ask about projects, skills, availability…" data-ph-en="Ask about projects, skills, availability…" data-ph-ar="اسأل عن المشاريع أو المهارات أو التوفّر…" aria-label="Your question">
       <button class="btn primary" type="submit"><span lang="en">Send</span><span lang="ar">إرسال</span></button>

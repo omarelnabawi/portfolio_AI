@@ -11,14 +11,20 @@
       offline: "Quick-answers mode: the live AI isn't connected yet, so I can answer the common questions below.",
       nomatch: "I don't have a ready answer for that. Try one of the suggestions, or write to Omar at omarelnabawi@gmail.com.",
       err: "The assistant is unavailable right now. Showing a quick answer instead.",
-      sources: "Sources: "
+      sources: "Sources: ",
+      shareOk: "Sent. Omar will get your conversation and can reply to your email.",
+      shareErr: "Could not send it right now. You can email omarelnabawi@gmail.com instead.",
+      sending: "Sending…"
     },
     ar: {
       hello: "أهلًا! أنا المساعد الذكي لعمر. أجيب من ملفاته (السيرة الذاتية والمشاريع وGitHub) ولست عمر نفسه. اسألني عن مشاريعه أو مهاراته أو توفّره.",
       offline: "وضع الإجابات السريعة: المساعد الحي غير متصل بعد، فأستطيع الإجابة عن الأسئلة الشائعة أدناه.",
       nomatch: "ليست عندي إجابة جاهزة لهذا. جرّب أحد الاقتراحات، أو راسل عمر على omarelnabawi@gmail.com.",
       err: "المساعد غير متاح الآن. أعرض لك إجابة سريعة بدلًا من ذلك.",
-      sources: "المصادر: "
+      sources: "المصادر: ",
+      shareOk: "تم الإرسال. سيصل عمر المحادثة ويمكنه الرد على بريدك.",
+      shareErr: "تعذّر الإرسال الآن. يمكنك مراسلة omarelnabawi@gmail.com مباشرة.",
+      sending: "جاري الإرسال…"
     }
   };
   var lang = function () { return root.lang === 'ar' ? 'ar' : 'en'; };
@@ -132,4 +138,26 @@
   }
 
   form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
+
+  /* "send this chat to Omar": only on the visitor's explicit action and consent */
+  var shareBtn = $('#chat-share'), shareForm = $('#share-form'), shareStatus = $('#share-status');
+  function refreshShare() { shareBtn.hidden = !(cfg.chatApi && history.length); }
+  var _push = history.push; history.push = function () { var r = _push.apply(history, arguments); refreshShare(); return r; };
+  shareBtn.addEventListener('click', function () { shareForm.hidden = !shareForm.hidden; box.classList.toggle('sharing', !shareForm.hidden); shareStatus.textContent = ''; shareStatus.className = 'note'; });
+  $('#share-cancel').addEventListener('click', function () { shareForm.hidden = true; box.classList.remove('sharing'); });
+  shareForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var d = new FormData(shareForm), btn = shareForm.querySelector('button[type=submit]');
+    btn.disabled = true; shareStatus.className = 'note'; shareStatus.textContent = t('sending');
+    try {
+      var res = await fetch(cfg.chatApi.replace(/\/$/, '') + '/share-chat', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: d.get('name') || '', email: d.get('email'), consent: !!d.get('consent'), website: d.get('website') || '', history: history.slice(-20) })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      shareStatus.className = 'note ok'; shareStatus.textContent = t('shareOk'); shareForm.reset();
+      setTimeout(function () { shareForm.hidden = true; box.classList.remove('sharing'); }, 2500);
+    } catch (err) { shareStatus.className = 'note err'; shareStatus.textContent = t('shareErr'); }
+    finally { btn.disabled = false; }
+  });
 })();

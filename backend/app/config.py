@@ -38,6 +38,13 @@ class Settings(BaseSettings):
     max_message_chars: int = 500
     max_history_messages: int = 6
 
+    # contact / share-chat (email via Resend; key comes from the environment only)
+    resend_api_key: str = ""
+    notify_to: str = "omarelnabawi@gmail.com"
+    notify_from: str = "onboarding@resend.dev"
+    contact_per_10min: int = 3
+    contact_daily_cap: int = 30
+
     @property
     def groq_model_list(self) -> list[str]:
         return [m.strip() for m in self.groq_models.split(",") if m.strip()]
