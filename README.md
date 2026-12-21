@@ -72,3 +72,6 @@ v0.5 RAG backend · v0.6 calm redesign, AR/EN, recruiter quick answers, chat wid
 
 ## Contact form and "send this chat to Omar"
 `POST /contact` and `POST /share-chat` email the owner through Resend (plain text, `Reply-To` = the visitor). Chats are never stored; a conversation is sent only when the visitor clicks the button and ticks the consent box. Protection: honeypot field, 3 messages / 10 min / IP, 30 / day. Set `RESEND_API_KEY` (and optionally `NOTIFY_TO`) in Vercel; without it the form falls back to `mailto:`.
+
+## Analytics (optional)
+Umami Cloud, no cookies, respects Do Not Track. Create a website on umami.is for `omarelnabawi.github.io` and put its Website ID in `config.js` (`umamiId`). Empty = nothing loads. Tracked: page views, visit duration (from Umami), and event names only: `chat-open`, `chat-question`, `chat-shared`, `contact-form-sent`, `cv-download`, `contact-click` (tel/email/linkedin/github). Chat and form text are never sent. Ad blockers hide some visits, so the numbers are a lower bound.

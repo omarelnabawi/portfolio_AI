@@ -49,7 +49,7 @@
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
         if (!x.ok) throw new Error(x.j.detail || 'error');
-        status.className = 'note ok'; status.textContent = m.ok; form.reset();
+        status.className = 'note ok'; status.textContent = m.ok; form.reset(); window.track && window.track('contact-form-sent');
       })
       .catch(function (err) {
         status.className = 'note err'; status.textContent = m.fail;

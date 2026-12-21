@@ -78,6 +78,7 @@
   }
 
   function open() {
+    window.track && window.track('chat-open');
     box.hidden = false; fab.hidden = true; fab.setAttribute('aria-expanded', 'true');
     if (!greeted) { greeted = true; add('bot', t('hello')); if (!cfg.chatApi) add('sys', t('offline')); renderChips(); }
     setTimeout(function () { input.focus(); }, 50);
@@ -99,7 +100,7 @@
 
   async function ask(text, known) {
     if (busy || !text.trim()) return;
-    busy = true; add('me', text); input.value = '';
+    busy = true; add('me', text); input.value = ''; window.track && window.track('chat-question');
     if (!cfg.chatApi) { offlineAnswer(text, known); busy = false; return; }
     if (window.omarExpr) omarExpr.state('thinking');
     var bot = add('bot', '…'), got = '', emotion = 'smile', sources = [];
@@ -155,7 +156,7 @@
         body: JSON.stringify({ name: d.get('name') || '', email: d.get('email'), consent: !!d.get('consent'), website: d.get('website') || '', history: history.slice(-20) })
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      shareStatus.className = 'note ok'; shareStatus.textContent = t('shareOk'); shareForm.reset();
+      shareStatus.className = 'note ok'; shareStatus.textContent = t('shareOk'); shareForm.reset(); window.track && window.track('chat-shared');
       setTimeout(function () { shareForm.hidden = true; box.classList.remove('sharing'); }, 2500);
     } catch (err) { shareStatus.className = 'note err'; shareStatus.textContent = t('shareErr'); }
     finally { btn.disabled = false; }
