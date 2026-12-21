@@ -30,13 +30,13 @@
   text: >
     Best project / أقوى مشروع / أي مشروع أبدأ بيه: start with EDU_SAAS (Arabic lesson-grounded tutor, public repository, about 80
     backend tests) and then this portfolio's own RAG assistant (live). EXPERTECH FM is a private facility-management platform
-    still in development: it has no public code and its AI layer is not built yet, so it is not the first thing to review.
+    (built and tested, with an AI assistant and document RAG, but not yet deployed): it has no public code, so it cannot be reviewed.
 - id: rag
   title: What has Omar built with RAG
   text: >
     RAG experience / بنيت RAG / هل بنيت RAG: yes. The assistant on this portfolio is a working RAG system: hybrid retrieval
     (BM25 + FAISS with reciprocal-rank fusion), Gemini embeddings, Arabic query rewriting, streamed answers, Groq-to-Gemini
-    fallback, and a 30-question evaluation set. EDU_SAAS grounds an Arabic tutor in approved lesson text. EXPERTECH's RAG layer is only planned.
+    fallback, and a 30-question evaluation set. EDU_SAAS grounds an Arabic tutor in approved lesson text. EXPERTECH (private, not yet deployed) has an assistant with read-only tools plus RAG over uploaded documents on pgvector, tested with mocked models.
 - id: agents
   title: LangGraph, agents and production
   text: >
@@ -53,8 +53,8 @@
   title: Limits and growth areas
   text: >
     Weakest area / نقطة ضعف / limits: no full-time industry experience or production deployments yet; the Personal Assistant
-    has no memory or tools yet; EDU_SAAS runs on a mock tutor and demo data until live services are verified; EXPERTECH's AI
-    layer is planned; English is B1 upper. I am learning agents and MLOps in DEPI and building the missing pieces.
+    has no memory or tools yet; EDU_SAAS runs on a mock tutor and demo data until live services are verified; EXPERTECH is built and tested but
+    not deployed to real users yet; English is B1 upper. I am learning agents and MLOps in DEPI and building the missing pieces.
 - id: salary
   title: Salary expectations
   text: >

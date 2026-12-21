@@ -23,10 +23,11 @@ projects:
       - "Built a resilient multi-provider LLM router (three Groq models in order, then Gemini) with typed settings and a configurable bilingual system prompt. In progress: conversation memory, LangGraph orchestration, tool calling and voice."
   - title: EXPERTECH FM - Facility-Management Platform
     stack: FastAPI, PostgreSQL, React, Docker
-    status: Private · in development
+    status: Private · built, not yet deployed
     link: ""
     bullets:
-      - "Full-stack platform that schedules preventive maintenance within contract windows, tracks work orders against contracts, and reports finance and performance on a management dashboard. Next phase: RAG and an AI agent over the operational data. Code is private (client data)."
+      - "Full-stack platform that schedules preventive maintenance within contract windows, tracks work orders against contracts and reports finance on a management dashboard, with role-based access, audit log, PWA and Docker deployment scripts."
+      - "Built an Arabic AI assistant (Groq with Gemini fallback) with permission-scoped read-only tools, RAG over uploaded documents (pgvector), ID-card reading with human review, and AI-written monthly reports; about 76 backend tests plus Playwright end-to-end tests. Code is private (client data); not yet deployed."
   - title: Chest X-ray Classification
     stack: PyTorch, torchvision, scikit-learn, TensorBoard, Streamlit
     status: ""

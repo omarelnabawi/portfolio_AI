@@ -33,3 +33,6 @@
 - {q: "ايه اقوى مشروع عملته؟", expect_source: "faq:best-project", lang: ar}
 - {q: "What salary do you expect?", expect_source: "faq:salary", lang: en}
 - {q: "What is your weakest area?", expect_source: "faq:weaknesses", lang: en}
+- {q: "Does EXPERTECH have an AI assistant or RAG?", expect_source: expertech, lang: en}
+- {q: "Is EXPERTECH deployed to real users?", expect_source: expertech, lang: en}
+- {q: "هل EXPERTECH فيه RAG؟", expect_source: expertech, lang: ar}
